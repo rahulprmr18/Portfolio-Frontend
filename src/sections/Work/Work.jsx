@@ -8,8 +8,8 @@ import styles from './Work.module.css';
 const PROJECT_HASH = /^#project-(.+)$/;
 
 export default function Work() {
-  // First project starts open, so the content is visible without any clicking.
-  const [openIds, setOpenIds] = useState(() => new Set([projects[0].id]));
+  // Featured projects (my current role) start open, so they're visible without any clicking.
+  const [openIds, setOpenIds] = useState(() => new Set(projects.filter((p) => p.featured).map((p) => p.id)));
   const [hoveredId, setHoveredId] = useState(null);
 
   const toggle = useCallback((id) => {
@@ -47,7 +47,7 @@ export default function Work() {
             </>
           }
         >
-          <p>The product I build at Vaarso, three full-stack apps and a live client website, all with React front ends. Open one to see what I built and the stack behind it.</p>
+          <p>First, my work at Vaarso: its website and its customer web app. Then a live client website and three full-stack apps, all with React front ends. Open one to see what I built and the stack behind it.</p>
         </SectionHeader>
 
         <ol role="list" className={styles.list}>

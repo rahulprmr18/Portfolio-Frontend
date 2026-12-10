@@ -3,20 +3,20 @@
 export const profile = {
   name: 'Rahul Parmar',
   firstName: 'Rahul',
-  role: 'Frontend Developer',
+  role: 'Full Stack Developer',
   focus: 'React.js',
-  location: 'Gujarat, India',
+  location: 'Vadodara, Gujarat, India',
   timeZone: 'Asia/Kolkata',
   timeZoneLabel: 'IST',
-  email: 'rkparmar1810@gmail.com',
+  email: 'rahulprmr1418@gmail.com',
   resume: '/RAHUL_PARMAR_RESUME.pdf',
   resumeFileName: 'Rahul_Parmar_Resume.pdf',
   availability: 'Open to new roles',
   intro:
-    'Computer engineer turned frontend developer. I care about the small things: how a button feels when you press it, how a layout breathes on a phone, and whether a screen reader can follow along.',
+    'Computer engineer turned full-stack developer. I care about the small things: how a button feels when you press it, how a layout breathes on a phone, and whether a screen reader can follow along.',
   heroWords: ['alive.', 'effortless.', 'delightful.', 'fast.', 'human.'],
   bio: [
-    'I graduated in Computer Engineering in 2023 and spent six months as a full-stack intern at Rishabh Software, shipping features across the MERN stack. Since April 2025 I’ve been a Full Stack Developer at Vaarso, working on its website, its customer web app and the APIs behind them.',
+    'I graduated in Computer Engineering in 2023 and spent six months as a full-stack intern at Rishabh Software, shipping features across the MERN stack. Since April 2025 I’ve been a Software Developer (Full Stack) at Pstar Techno Solutions Pvt. Ltd., working on its product Vaarso: the website, the customer web app and the APIs behind them.',
     'Somewhere between the APIs and the databases I realised my favourite part was always the interface: the part people actually touch. Now I focus on React, with enough back-end experience to build the whole feature when it calls for it.',
   ],
 };
@@ -39,7 +39,7 @@ export const socials = [
 ];
 
 export const stats = [
-  { value: 1.5, decimals: 1, suffix: '+ yrs', label: 'Full Stack Developer at Vaarso, since April 2025' },
+  { value: 1.5, decimals: 1, suffix: '+ yrs', label: 'Software Developer at Pstar Techno Solutions (Vaarso), since April 2025' },
   { value: 3, label: 'Full-stack projects built end to end' },
   { value: 8.98, decimals: 2, label: 'CGPA, B.E. Computer Engineering' },
   { value: 0, label: 'UI or animation libraries used to build this site' },

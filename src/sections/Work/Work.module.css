@@ -109,6 +109,20 @@
   transform: translateX(0.6rem);
 }
 
+.badge {
+  align-self: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .kind {
   font-family: var(--font-mono);
   font-size: 0.78rem;

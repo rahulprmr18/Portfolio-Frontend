@@ -1,13 +1,20 @@
+// A point is plain text, or an array of text and { label, href } links (shown as clickable words, never bare URLs).
 export const timeline = [
   {
     id: 'vaarso',
     period: 'Apr 2025 – Present',
-    title: 'Full Stack Developer',
-    org: 'Vaarso.ai',
+    title: 'Software Developer (Full Stack)',
+    org: 'Pstar Techno Solutions Pvt. Ltd. · Vaarso.ai · Vadodara',
     current: true,
     points: [
-      'Full-stack developer on Vaarso, an AI-powered platform for wealth management, estate planning and a secure digital vault, used by families across India.',
-      'Build and maintain the public website, vaarso.ai, and develop features in the customer web app, app.vaarso.ai.',
+      'Work across the stack on Vaarso, the company’s AI-powered platform for wealth management, estate planning and a secure digital vault, used by families across India.',
+      [
+        'Build and maintain the public ',
+        { label: 'website', href: 'https://vaarso.ai' },
+        ' and develop features in the customer ',
+        { label: 'web app', href: 'https://app.vaarso.ai' },
+        '.',
+      ],
       'Build the backend APIs that power the product.',
     ],
     tags: ['React', 'Vite', 'Backend APIs', 'Fintech'],

@@ -267,6 +267,18 @@
   line-height: 1.55;
 }
 
+.points a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s;
+}
+
+.points a:hover {
+  color: var(--accent);
+}
+
 .points li::before {
   content: '';
   position: absolute;

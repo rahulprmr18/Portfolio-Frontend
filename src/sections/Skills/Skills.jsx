@@ -125,7 +125,7 @@ function SkillDetail({ skill }) {
               {usedIn.map((id) => (
                 <li key={id}>
                   <a href={`#project-${id}`} className={styles.usedLink}>
-                    {projectById[id].title}
+                    {projectById[id].shortTitle ?? projectById[id].title}
                     <Icon name="arrowUpRight" />
                   </a>
                 </li>

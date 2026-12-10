@@ -6,9 +6,9 @@ export const skillCategories = [
   { id: 'tools', label: 'Tools', tint: 'var(--sticker-sky)' },
 ];
 
-const ALL_PROJECTS = ['lernify', 'interview-scheduler', 'bookmymeal', 'mechcurve'];
-const FULL_STACK = ['lernify', 'interview-scheduler', 'bookmymeal'];
-const WITH_WORK = ['vaarso', ...ALL_PROJECTS];
+const ALL_PROJECTS = ['mechcurve', 'lernify', 'bookmymeal', 'interview-scheduler'];
+const FULL_STACK = ['lernify', 'bookmymeal', 'interview-scheduler'];
+const WITH_WORK = ['vaarso', 'vaarso-app', ...ALL_PROJECTS];
 
 // `size` controls sticker scale on the board; the main stack gets the big ones.
 export const skills = [
@@ -140,7 +140,7 @@ export const skills = [
     category: 'tools',
     size: 's',
     note: 'The build tool behind this portfolio and my recent projects: a fast dev server and optimised production builds.',
-    usedIn: ['lernify', 'interview-scheduler', 'mechcurve'],
+    usedIn: ['vaarso', 'mechcurve', 'lernify', 'interview-scheduler'],
     extras: ['This portfolio'],
   },
   {

@@ -1,33 +1,87 @@
 import vaarsoImg from '../assets/img/vaarso.webp';
+import vaarsoAppImg from '../assets/img/vaarso-app.webp';
 import learnifyImg from '../assets/img/learnify.webp';
 import paneldayImg from '../assets/img/panelday.webp';
 import bookMyMealImg from '../assets/img/bookmymeal.webp';
 import mechCurveImg from '../assets/img/mechcurve.webp';
 
-// Ids stay stable: Skills and old deep links (#project-lernify) point at them.
+const VAARSO_NOTE = 'Code is private: this is my employer’s production product.';
+
+// Order is display order. Ids stay stable: Skills and old deep links (#project-lernify) point at them.
+// `featured` rows start open and carry a "Current role" badge; `shortTitle` names a project in Skills.
 export const projects = [
   {
     id: 'vaarso',
     title: 'Vaarso',
-    subtitle: 'Wealth & Legacy Platform',
-    kind: 'Company product',
+    shortTitle: 'Vaarso website',
+    subtitle: 'Company Website',
+    kind: 'Company website',
+    featured: true,
     tint: 'var(--sticker-rose)',
     summary:
-      'The product I work on as a Full Stack Developer at Vaarso: an AI-powered platform where families bring their physical, financial and digital assets together, plan their estate and keep documents in a secure digital vault.',
+      'The public website of Vaarso, the product I work on as a Software Developer at Pstar Techno Solutions Pvt. Ltd. It introduces the AI-powered platform for wealth management, estate planning and a secure digital vault, and is where families start their free trial.',
     contributions: [
-      'Build and maintain the public website, vaarso.ai, where families discover the product and start a free trial.',
-      'Develop features in the customer web app, app.vaarso.ai, used to manage assets, obligations and the digital vault.',
-      'Build the backend APIs that power the app.',
+      'Build and maintain the public website with React and Vite.',
+      'It explains the product to families and leads them to sign up for a free trial in the web app.',
     ],
-    stack: ['React', 'Vite', 'Create React App', 'Backend APIs'],
+    stack: ['React', 'Vite'],
     image: vaarsoImg,
     imageSize: { width: 1400, height: 1050 },
     imageAlt: 'Vaarso website: the headline "Your legacy, secured. Your family, prepared." above a preview of the app dashboard.',
     links: {
       live: 'https://vaarso.ai',
-      sites: [{ label: 'Web app', url: 'https://app.vaarso.ai' }],
+      liveLabel: 'Visit website',
       repos: [],
-      note: 'Code is private: this is my employer’s production product.',
+      note: VAARSO_NOTE,
+    },
+  },
+  {
+    id: 'vaarso-app',
+    title: 'Vaarso',
+    shortTitle: 'Vaarso web app',
+    subtitle: 'Customer Web App',
+    kind: 'Company web app',
+    featured: true,
+    tint: 'var(--sticker-rose)',
+    summary:
+      'The product itself: an AI-powered platform where families bring their physical, financial and digital assets together, plan their estate and keep documents in a secure digital vault.',
+    contributions: [
+      'Develop features in the customer web app, used to manage assets, obligations and the digital vault.',
+      'Build the backend APIs that power the app.',
+    ],
+    stack: ['React', 'Create React App', 'Backend APIs'],
+    image: vaarsoAppImg,
+    imageSize: { width: 1400, height: 1050 },
+    imageAlt: 'Vaarso web app sign-in page: the Vaarso tree logo above email and password fields, with Sign in and Sign up buttons.',
+    links: {
+      live: 'https://app.vaarso.ai',
+      liveLabel: 'Open web app',
+      repos: [],
+      note: `${VAARSO_NOTE} The app is behind a sign-in, so the picture shows its sign-in page.`,
+    },
+  },
+  {
+    id: 'mechcurve',
+    title: 'MechCurve',
+    subtitle: 'Engineering Company Website',
+    kind: 'Client website',
+    tint: 'var(--sticker-sky)',
+    summary:
+      'The live website for MechCurve, a mechanical design engineering and SolidWorks training company, built to bring in enquiries from search.',
+    contributions: [
+      'A multi-page site with services, training programmes, careers, a blog and FAQs, driven from typed content files so new pages need no new code.',
+      'Built for search: every route is prerendered to static HTML with its own title, meta tags and structured data, plus a sitemap and generated social images for blog posts.',
+      'Contact form proxied through a Vercel serverless function to Google Sheets via Apps Script, so enquiries still arrive on networks that block Google scripts, plus a WhatsApp chat button.',
+      'Smooth scrolling and Framer Motion reveals that pause offscreen, a WebP image pipeline and self-hosted fonts to keep it fast.',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'SCSS', 'Tailwind CSS', 'Framer Motion', 'Vercel Functions', 'Google Apps Script'],
+    image: mechCurveImg,
+    imageSize: { width: 1400, height: 1050 },
+    imageAlt:
+      'MechCurve home page: a dark blueprint-style hero about mechanical design services, with a panel of industries served.',
+    links: {
+      live: 'https://mechcurve.com',
+      repos: [{ label: 'Code on GitHub', url: 'https://github.com/rkparmar1810-web/MechCurve' }],
     },
   },
   {
@@ -57,32 +111,6 @@ export const projects = [
     },
   },
   {
-    id: 'interview-scheduler',
-    title: 'Panelday',
-    subtitle: 'Interview Scheduler',
-    kind: 'Productivity tool',
-    tint: 'var(--sticker-butter)',
-    summary:
-      'Interview scheduling for hiring teams, designed like a train station: a drag-and-drop timetable, a live departures board and booking links for candidates.',
-    contributions: [
-      'A week calendar built from scratch: drag to create, move and resize interviews with 15-minute snapping, overlap layout and optimistic updates that roll back on conflict.',
-      'Double-booking protection for every interviewer and candidate, checked live in the form and again on the server, plus a slot finder for the whole panel.',
-      'Public booking links that show candidates only free times in their own timezone, and re-check the slot on confirm.',
-      'Split-flap departures board, scorecards, insights, command palette and keyboard shortcuts, on a Zod-validated Express API with JWT auth.',
-    ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express', 'MongoDB', 'Zod'],
-    image: paneldayImg,
-    imageSize: { width: 1400, height: 1050 },
-    imageAlt: 'Panelday landing page: the headline "Interviews that run on time" above a split-flap departures board of interviews.',
-    links: {
-      live: 'https://panelday.vercel.app',
-      repos: [
-        { label: 'Frontend repo', url: 'https://github.com/rahulprmr18/Interview_Schedular_Frontend' },
-        { label: 'Backend repo', url: 'https://github.com/rahulprmr18/Interview_Schedular_Backend' },
-      ],
-    },
-  },
-  {
     id: 'bookmymeal',
     title: 'BookMyMeal',
     subtitle: 'Admin Panel',
@@ -107,27 +135,29 @@ export const projects = [
     },
   },
   {
-    id: 'mechcurve',
-    title: 'MechCurve',
-    subtitle: 'Engineering Company Website',
-    kind: 'Client website',
-    tint: 'var(--sticker-sky)',
+    id: 'interview-scheduler',
+    title: 'Panelday',
+    subtitle: 'Interview Scheduler',
+    kind: 'Productivity tool',
+    tint: 'var(--sticker-butter)',
     summary:
-      'The live website for MechCurve, a mechanical design engineering and SolidWorks training company, built to bring in enquiries from search.',
+      'Interview scheduling for hiring teams, designed like a train station: a drag-and-drop timetable, a live departures board and booking links for candidates.',
     contributions: [
-      'A multi-page site with services, training programmes, careers, a blog and FAQs, driven from typed content files so new pages need no new code.',
-      'Built for search: every route is prerendered to static HTML with its own title, meta tags and structured data, plus a sitemap and generated social images for blog posts.',
-      'Contact form proxied through a Vercel serverless function to Google Sheets via Apps Script, so enquiries still arrive on networks that block Google scripts, plus a WhatsApp chat button.',
-      'Smooth scrolling and Framer Motion reveals that pause offscreen, a WebP image pipeline and self-hosted fonts to keep it fast.',
+      'A week calendar built from scratch: drag to create, move and resize interviews with 15-minute snapping, overlap layout and optimistic updates that roll back on conflict.',
+      'Double-booking protection for every interviewer and candidate, checked live in the form and again on the server, plus a slot finder for the whole panel.',
+      'Public booking links that show candidates only free times in their own timezone, and re-check the slot on confirm.',
+      'Split-flap departures board, scorecards, insights, command palette and keyboard shortcuts, on a Zod-validated Express API with JWT auth.',
     ],
-    stack: ['React', 'TypeScript', 'Vite', 'SCSS', 'Tailwind CSS', 'Framer Motion', 'Vercel Functions', 'Google Apps Script'],
-    image: mechCurveImg,
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express', 'MongoDB', 'Zod'],
+    image: paneldayImg,
     imageSize: { width: 1400, height: 1050 },
-    imageAlt:
-      'MechCurve home page: a dark blueprint-style hero about mechanical design services, with a panel of industries served.',
+    imageAlt: 'Panelday landing page: the headline "Interviews that run on time" above a split-flap departures board of interviews.',
     links: {
-      live: 'https://mechcurve.com',
-      repos: [{ label: 'Code on GitHub', url: 'https://github.com/rkparmar1810-web/MechCurve' }],
+      live: 'https://panelday.vercel.app',
+      repos: [
+        { label: 'Frontend repo', url: 'https://github.com/rahulprmr18/Interview_Schedular_Frontend' },
+        { label: 'Backend repo', url: 'https://github.com/rahulprmr18/Interview_Schedular_Backend' },
+      ],
     },
   },
 ];

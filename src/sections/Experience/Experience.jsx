@@ -10,6 +10,20 @@ import Icon from '../../components/Icon';
 import portrait from '../../assets/img/rahul.webp';
 import styles from './Experience.module.css';
 
+/** A point is plain text, or text mixed with { label, href } links. */
+const renderPoint = (point) =>
+  typeof point === 'string'
+    ? point
+    : point.map((part, i) =>
+        typeof part === 'string' ? (
+          part
+        ) : (
+          <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">
+            {part.label}
+          </a>
+        ),
+      );
+
 export default function Experience() {
   return (
     <section id="experience" className={styles.experience} aria-labelledby="experience-title">
@@ -50,8 +64,8 @@ export default function Experience() {
                     {item.highlight && <span className={styles.highlight}>{item.highlight}</span>}
                   </p>
                   <ul className={styles.points}>
-                    {item.points.map((point) => (
-                      <li key={point}>{point}</li>
+                    {item.points.map((point, p) => (
+                      <li key={p}>{renderPoint(point)}</li>
                     ))}
                   </ul>
                   {item.tags.length > 0 && (

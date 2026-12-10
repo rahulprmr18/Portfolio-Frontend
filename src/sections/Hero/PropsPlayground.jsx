@@ -60,7 +60,7 @@ export default function PropsPlayground() {
           <Line indent>
             <Attr>role</Attr>
             <P>=</P>
-            <Str>&quot;Frontend Developer&quot;</Str>
+            <Str>&quot;Full Stack Developer&quot;</Str>
           </Line>
           <Line indent>
             <Attr>loves</Attr>

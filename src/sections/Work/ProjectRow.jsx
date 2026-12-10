@@ -10,7 +10,7 @@ import styles from './Work.module.css';
  * and it is `inert` while closed so its links are out of the tab order.
  */
 function ProjectRow({ project, index, open, onToggle, onHover }) {
-  const { id, title, subtitle, kind, tint, summary, contributions, stack, image, imageSize, imageAlt, links } = project;
+  const { id, title, subtitle, kind, featured, tint, summary, contributions, stack, image, imageSize, imageAlt, links } = project;
   const triggerId = `project-trigger-${id}`;
   const panelId = `project-panel-${id}`;
 
@@ -38,6 +38,7 @@ function ProjectRow({ project, index, open, onToggle, onHover }) {
           <span className={styles.titleWrap}>
             <span className={styles.title}>{title}</span>
             <span className={styles.subtitle}>{subtitle}</span>
+            {featured && <span className={styles.badge}>Current role</span>}
           </span>
           <span className={styles.kind}>{kind}</span>
           <span className={styles.toggleIcon} aria-hidden="true">
@@ -75,7 +76,7 @@ function ProjectRow({ project, index, open, onToggle, onHover }) {
               <div className={styles.links}>
                 {links.live && (
                   <Button href={links.live} icon="arrowUpRight" target="_blank" rel="noopener noreferrer">
-                    Live site
+                    {links.liveLabel ?? 'Live site'}
                   </Button>
                 )}
                 {links.sites?.map((site) => (
