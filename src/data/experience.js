@@ -1,14 +1,16 @@
 export const timeline = [
   {
-    id: 'now',
-    period: 'Now',
-    title: 'Building React interfaces',
-    org: 'Open to frontend & React.js roles',
+    id: 'vaarso',
+    period: '2025 – Present',
+    title: 'Full Stack Developer',
+    org: 'Vaarso.ai',
     current: true,
     points: [
-      'Polishing my craft in React, CSS and accessibility. This portfolio is the latest result.',
+      'Full-stack developer on Vaarso, an AI-powered platform for wealth management, estate planning and a secure digital vault, used by families across India.',
+      'Build and maintain the public website, vaarso.ai, and develop features in the customer web app, app.vaarso.ai.',
+      'Build the backend APIs that power the product.',
     ],
-    tags: [],
+    tags: ['React', 'Vite', 'Backend APIs', 'Fintech'],
   },
   {
     id: 'rishabh',

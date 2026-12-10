@@ -47,7 +47,7 @@ export default function Work() {
             </>
           }
         >
-          <p>Three full-stack apps and a live client website, each with a React front end. Open one to see what I built and the stack behind it.</p>
+          <p>The product I build at Vaarso, three full-stack apps and a live client website, all with React front ends. Open one to see what I built and the stack behind it.</p>
         </SectionHeader>
 
         <ol role="list" className={styles.list}>

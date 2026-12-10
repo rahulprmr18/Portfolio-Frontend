@@ -1,3 +1,4 @@
+import vaarsoImg from '../assets/img/vaarso.webp';
 import learnifyImg from '../assets/img/learnify.webp';
 import paneldayImg from '../assets/img/panelday.webp';
 import bookMyMealImg from '../assets/img/bookmymeal.webp';
@@ -5,6 +6,30 @@ import mechCurveImg from '../assets/img/mechcurve.webp';
 
 // Ids stay stable: Skills and old deep links (#project-lernify) point at them.
 export const projects = [
+  {
+    id: 'vaarso',
+    title: 'Vaarso',
+    subtitle: 'Wealth & Legacy Platform',
+    kind: 'Company product',
+    tint: 'var(--sticker-rose)',
+    summary:
+      'The product I work on as a Full Stack Developer at Vaarso: an AI-powered platform where families bring their physical, financial and digital assets together, plan their estate and keep documents in a secure digital vault.',
+    contributions: [
+      'Build and maintain the public website, vaarso.ai, where families discover the product and start a free trial.',
+      'Develop features in the customer web app, app.vaarso.ai, used to manage assets, obligations and the digital vault.',
+      'Build the backend APIs that power the app.',
+    ],
+    stack: ['React', 'Vite', 'Create React App', 'Backend APIs'],
+    image: vaarsoImg,
+    imageSize: { width: 1400, height: 1050 },
+    imageAlt: 'Vaarso website: the headline "Your legacy, secured. Your family, prepared." above a preview of the app dashboard.',
+    links: {
+      live: 'https://vaarso.ai',
+      sites: [{ label: 'Web app', url: 'https://app.vaarso.ai' }],
+      repos: [],
+      note: 'Code is private: this is my employer’s production product.',
+    },
+  },
   {
     id: 'lernify',
     title: 'Learnify',

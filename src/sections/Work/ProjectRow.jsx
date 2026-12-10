@@ -78,12 +78,18 @@ function ProjectRow({ project, index, open, onToggle, onHover }) {
                     Live site
                   </Button>
                 )}
+                {links.sites?.map((site) => (
+                  <Button key={site.url} href={site.url} variant="ghost" icon="arrowUpRight" target="_blank" rel="noopener noreferrer">
+                    {site.label}
+                  </Button>
+                ))}
                 {links.repos.map((repo) => (
                   <Button key={repo.url} href={repo.url} variant="ghost" icon="github" target="_blank" rel="noopener noreferrer">
                     {repo.label}
                   </Button>
                 ))}
               </div>
+              {links.note && <p className={`mono ${styles.linksNote}`}>{links.note}</p>}
             </div>
           </div>
         </div>

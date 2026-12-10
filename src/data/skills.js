@@ -8,6 +8,7 @@ export const skillCategories = [
 
 const ALL_PROJECTS = ['lernify', 'interview-scheduler', 'bookmymeal', 'mechcurve'];
 const FULL_STACK = ['lernify', 'interview-scheduler', 'bookmymeal'];
+const WITH_WORK = ['vaarso', ...ALL_PROJECTS];
 
 // `size` controls sticker scale on the board; the main stack gets the big ones.
 export const skills = [
@@ -18,7 +19,7 @@ export const skills = [
     category: 'frontend',
     size: 'xl',
     note: 'My main tool. Components, hooks, context and state that stays predictable. This site is a React app with no UI or animation libraries.',
-    usedIn: ALL_PROJECTS,
+    usedIn: WITH_WORK,
     extras: ['ReactJS certification', 'This portfolio'],
   },
   {
