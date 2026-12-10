@@ -50,10 +50,10 @@
       body {
         width: 210mm;
         min-height: 297mm;
-        padding: 11mm 14mm 9mm;
+        padding: 9mm 13mm 7mm;
         font-family: 'CMU Serif', 'Latin Modern Roman', 'Times New Roman', serif;
-        font-size: 10.2pt;
-        line-height: 1.2;
+        font-size: 10pt;
+        line-height: 1.18;
         color: #000;
       }
       a {
@@ -88,11 +88,11 @@
 
       /* Sections */
       section {
-        margin-top: 4.2mm;
+        margin-top: 3.4mm;
       }
       h2 {
-        margin-bottom: 1.4mm;
-        padding-bottom: 0.5mm;
+        margin-bottom: 1.1mm;
+        padding-bottom: 0.4mm;
         border-bottom: 0.6pt solid #000;
         font-size: 12.5pt;
         font-weight: normal;
@@ -103,7 +103,7 @@
         padding-left: 2.8mm;
       }
       .entry + .entry {
-        margin-top: 1.8mm;
+        margin-top: 1.4mm;
       }
       .row {
         display: flex;
@@ -126,7 +126,7 @@
       ul {
         margin-top: 0.6mm;
         padding-left: 5.2mm;
-        font-size: 9.9pt;
+        font-size: 9.7pt;
       }
       li {
         padding-left: 0.4mm;
@@ -138,6 +138,11 @@
         font-size: 0.8em;
       }
 
+      .desc {
+        margin-top: 0.4mm;
+        font-size: 9.6pt;
+      }
+
       .skills p + p {
         margin-top: 0.4mm;
       }
@@ -147,29 +152,38 @@
     <header>
       <h1>Rahul Parmar</h1>
       <p class="contact">
-        +91 92654 24895<span class="bar">|</span><a href="mailto:rahulkprmr@gmail.com">rahulkprmr@gmail.com</a><span class="bar">|</span>Gujarat, India<span class="bar">|</span><a href="https://rahulparmar.vercel.app">Portfolio</a><span class="bar">|</span><a href="https://www.linkedin.com/in/rahul-parmar-36281b196/">LinkedIn</a><span class="bar">|</span><a href="https://github.com/rahulprmr18">GitHub</a>
+        +91 92654 24895<span class="bar">|</span><a href="mailto:rahulprmr1418@gmail.com">rahulprmr1418@gmail.com</a><span class="bar">|</span>Vadodara, Gujarat<span class="bar">|</span><a href="https://rahulparmar.vercel.app">Portfolio</a><span class="bar">|</span><a href="https://www.linkedin.com/in/rahul-parmar-36281b196/">LinkedIn</a><span class="bar">|</span><a href="https://github.com/rahulprmr18">GitHub</a>
       </p>
     </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="entries">
+        Full Stack Developer with 1.5+ years of experience shipping a secure fintech product in <b>React</b>, <b>TypeScript</b>, <b>C# (.NET 8)</b> and <b>SQL Server</b> on <b>AWS</b>, backed by <b>3,300+ automated tests</b>, plus full-stack MERN projects.
+      </p>
+    </section>
 
     <section>
       <h2>Experience</h2>
       <div class="entries">
         <div class="entry">
-          <div class="row"><span class="title">Full Stack Developer</span><span>Apr. 2025 – Present</span></div>
-          <div class="row sub"><span>Vaarso.ai</span></div>
+          <div class="row"><span class="title">Software Developer (Full Stack)</span><span>Apr 2025 – Present</span></div>
+          <div class="row sub"><span>Pstar Techno Solutions Pvt. Ltd. · Vaarso.ai</span><span>Vadodara, Gujarat</span></div>
+          <p class="desc">AI-powered platform for families in India for wealth management, estate planning and a secure digital vault.</p>
           <ul>
-            <li>Full-stack developer on <b>Vaarso</b>, an <b>AI-powered platform</b> for <b>wealth management</b>, <b>estate planning</b> and a secure <b>digital vault</b>, used by families across India.</li>
-            <li>Build and maintain the public website, <a href="https://vaarso.ai">vaarso.ai</a>, with <b>React</b> and <b>Vite</b>, and ship features in the customer web app, <a href="https://app.vaarso.ai">app.vaarso.ai</a>.</li>
-            <li>Build the <b>backend APIs</b> that power the product and work across the <b>full stack</b>.</li>
+            <li>Build the public <a href="https://vaarso.ai">company website</a> in <b>React</b> and <b>Vite</b>, where families discover the product and start a free trial.</li>
+            <li>Build the <a href="https://app.vaarso.ai">customer web app</a> in <b>React 19</b> and <b>TypeScript</b> (TanStack Query, React Hook Form, Zod, Tailwind CSS) from Figma: <b>25+ screens</b>, including add/edit forms for <b>20 asset types</b>, responsive from phone to 1920px.</li>
+            <li>Develop <b>120+ REST endpoints</b> in <b>C#</b>, <b>ASP.NET Core (.NET 8)</b>, <b>EF Core</b> and <b>SQL Server</b> (MediatR, CQRS) for wealth, loans, successors, sharing and search, plus live notifications over <b>Server-Sent Events</b>.</li>
+            <li>Secure financial and identity data: OTP and Google OAuth sign-in with <b>JWT</b>, <b>deny-by-default authorisation</b>, rate limiting, <b>AWS KMS encryption</b> for credentials and ID numbers, and <b>Razorpay</b> signature checks.</li>
+            <li>Implement <b>banking-standard calculations</b> in SQL (quarterly-compounded RD maturity, EMI-based loan tenure, net-worth history) and <b>Quartz.NET</b> jobs for accruals, snapshots and inactivity check-ins; email via <b>AWS SES</b>.</li>
+            <li>Write and maintain <b>3,300+ automated tests</b>, up from none (<b>xUnit</b>, <b>Vitest</b>, React Testing Library), and <b>GitHub Actions CI/CD</b> to <b>AWS</b> (EC2, S3, CloudFront); closed <b>40+ QA bugs</b> and change requests.</li>
           </ul>
         </div>
         <div class="entry">
-          <div class="row"><span class="title">Full Stack Intern</span><span>Jan. 2024 – Jun. 2024</span></div>
+          <div class="row"><span class="title">Full Stack Intern (MERN)</span><span>Jan 2024 – Jun 2024</span></div>
           <div class="row sub"><span>Rishabh Software</span><span>Vadodara, Gujarat</span></div>
           <ul>
-            <li>Completed an intensive, project-based internship in <b>MERN stack</b> development (<a href="https://drive.google.com/file/d/1V-1rxoz3qeNjCUUcglKxU_KQQo5RzPpC/view?usp=drivesdk">certificate</a>).</li>
-            <li>Built applications with <b>MongoDB</b>, <b>Express.js</b>, <b>React</b> and <b>Node.js</b>, working on both the front end and the back end.</li>
-            <li>Strengthened fundamentals in <b>JavaScript</b> and <b>Java</b> while working in a team.</li>
+            <li>Built full-stack applications with <b>MongoDB</b>, <b>Express.js</b>, <b>React</b> and <b>Node.js</b> (<a href="https://drive.google.com/file/d/1V-1rxoz3qeNjCUUcglKxU_KQQo5RzPpC/view?usp=drivesdk">certificate</a>).</li>
           </ul>
         </div>
       </div>
@@ -179,35 +193,35 @@
       <h2>Projects</h2>
       <div class="entries">
         <div class="entry">
-          <div class="row"><span class="title">Panelday – Interview Scheduling Platform</span><span><a href="https://panelday.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/Interview_Schedular_Frontend">Frontend</a> / <a href="https://github.com/rahulprmr18/Interview_Schedular_Backend">Backend</a></span></div>
-          <div class="row sub"><span>React, TypeScript, Node.js, Express, MongoDB, Zod</span></div>
-          <ul>
-            <li>Built a <b>drag-and-drop week calendar</b> from scratch (create, move and resize with <b>15-minute snapping</b> and overlap layout), with <b>optimistic updates</b> that roll back on conflict.</li>
-            <li>Prevented <b>double-booking</b> for every interviewer and candidate with live and <b>server-side checks</b>, plus a <b>slot finder</b> across the whole panel’s working hours.</li>
-            <li>Added <b>public booking links</b> shown in the candidate’s timezone, a live <b>split-flap departures board</b>, <b>scorecards</b> and <b>hiring insights</b>.</li>
-          </ul>
-        </div>
-        <div class="entry">
           <div class="row"><span class="title">Learnify – E-learning Platform</span><span><a href="https://learnify-frontend-mu.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/Learnify-frontend">Frontend</a> / <a href="https://github.com/rahulprmr18/Lernify-backend">Backend</a></span></div>
-          <div class="row sub"><span>React, TypeScript, TanStack Query, Node.js, Express, MongoDB</span></div>
+          <div class="row sub"><span>React, TypeScript, TanStack Query, Node.js, Express, MongoDB, Mongoose, Vercel Blob</span></div>
           <ul>
-            <li>Built a <b>course catalogue</b> and a <b>video player</b> for uploads and YouTube links with <b>per-lesson progress</b>, plus public <b>certificates</b> with one-click <b>Add to LinkedIn</b>.</li>
-            <li>Added <b>email verification</b> with 6-digit codes and <b>password reset</b>, and an <b>admin studio</b> with KPIs, growth charts and direct <b>browser-to-cloud video uploads</b> (Vercel Blob).</li>
+            <li>Built a <b>course catalogue</b> and <b>video player</b> with <b>per-lesson progress</b>, plus one-click LinkedIn certificates.</li>
+            <li>Added <b>email verification</b>, <b>password reset</b> and an <b>admin studio</b> with KPIs and <b>cloud video uploads</b>.</li>
           </ul>
         </div>
         <div class="entry">
           <div class="row"><span class="title">MechCurve – Client Website</span><span><a href="https://mechcurve.com">Live</a> / <a href="https://github.com/rkparmar1810-web/MechCurve">Code</a></span></div>
           <div class="row sub"><span>React, TypeScript, Vite, SCSS, Framer Motion, Vercel Functions</span></div>
           <ul>
-            <li>Built a <b>prerendered</b> multi-page site for an engineering company with <b>per-page SEO</b>, a sitemap and generated social images.</li>
-            <li>Routed the <b>contact form</b> through a <b>serverless function</b> into <b>Google Sheets</b> using Google Apps Script.</li>
+            <li>Delivered a <b>prerendered</b> site for an engineering firm with <b>per-page SEO</b>, a sitemap and social images.</li>
+            <li>Routed the contact form through a <b>serverless function</b> into <b>Google Sheets</b> via Google Apps Script.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row"><span class="title">Panelday – Interview Scheduling Platform</span><span><a href="https://panelday.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/Interview_Schedular_Frontend">Frontend</a> / <a href="https://github.com/rahulprmr18/Interview_Schedular_Backend">Backend</a></span></div>
+          <div class="row sub"><span>React, TypeScript, Node.js, Express, MongoDB, Mongoose, Zod</span></div>
+          <ul>
+            <li>Built a <b>drag-and-drop calendar</b> with 15-min snapping and <b>optimistic updates</b> that roll back on conflict.</li>
+            <li>Blocked <b>double-booking</b> with server-side checks; added a slot finder, timezone-aware booking links and scorecards.</li>
           </ul>
         </div>
         <div class="entry">
           <div class="row"><span class="title">BookMyMeal – Meal-booking Admin Panel</span><span><a href="https://bookmymeal-frontend.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/BookMyMeal">Code</a></span></div>
           <div class="row sub"><span>React, Redux Toolkit, Material UI, Node.js, Express, MongoDB</span></div>
           <ul>
-            <li>Built an <b>admin calendar</b> that groups bookings by type, booking flows for <b>employees and guests</b>, disabled dates, cancellations and automated <b>email notifications</b>.</li>
+            <li>Built an <b>admin calendar</b> that groups bookings by type, with booking flows for employees and guests.</li>
+            <li>Added disabled dates, cancellations and automated <b>email notifications</b>.</li>
           </ul>
         </div>
       </div>
@@ -216,11 +230,12 @@
     <section>
       <h2>Technical Skills</h2>
       <div class="entries skills">
-        <p><b>Languages</b>: JavaScript, TypeScript, HTML5, CSS3, SCSS, SQL, Java, Python, C</p>
-        <p><b>Frontend</b>: React.js, Redux Toolkit, TanStack Query, React Router, Tailwind CSS, Material UI, Framer Motion</p>
-        <p><b>Backend</b>: Node.js, Express.js, REST APIs, JWT Authentication, Zod, Mongoose</p>
-        <p><b>Databases</b>: MongoDB, MySQL</p>
-        <p><b>Developer Tools</b>: Git, GitHub, Vite, Vercel, VS Code</p>
+        <p><b>Languages</b>: TypeScript, JavaScript, C#, SQL, HTML, CSS/SCSS</p>
+        <p><b>Frontend</b>: React, TanStack Query, Redux Toolkit, React Hook Form, Tailwind CSS, Material UI, Framer Motion</p>
+        <p><b>Backend</b>: ASP.NET Core (.NET 8), Entity Framework Core, Node.js, Express.js, REST APIs, JWT, OAuth 2.0</p>
+        <p><b>Databases</b>: SQL Server, MongoDB (Mongoose)</p>
+        <p><b>Cloud &amp; DevOps</b>: AWS (EC2, S3, CloudFront, KMS, SES), GitHub Actions (CI/CD), Vercel</p>
+        <p><b>Testing &amp; Tools</b>: xUnit, Vitest, React Testing Library, Vite, Git, GitHub, Figma</p>
       </div>
     </section>
 
