@@ -7,7 +7,7 @@ export const timeline = [
     org: 'Pstar Techno Solutions Pvt. Ltd. · Vaarso.ai · Vadodara',
     current: true,
     points: [
-      'Work across the stack on Vaarso, the company’s AI-powered platform for wealth management, estate planning and a secure digital vault, used by families across India.',
+      'Work across the stack on Vaarso, the company’s AI-powered platform for wealth management, estate planning and a secure digital vault, built for families in India.',
       [
         'Build and maintain the public ',
         { label: 'website', href: 'https://vaarso.ai' },

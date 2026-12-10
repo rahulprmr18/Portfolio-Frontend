@@ -5,7 +5,7 @@ import paneldayImg from '../assets/img/panelday.webp';
 import bookMyMealImg from '../assets/img/bookmymeal.webp';
 import mechCurveImg from '../assets/img/mechcurve.webp';
 
-const VAARSO_NOTE = 'Code is private: this is my employer’s production product.';
+const VAARSO_NOTE = 'Code is private: this is my employer’s product.';
 
 // Order is display order. Ids stay stable: Skills and old deep links (#project-lernify) point at them.
 // `featured` rows start open and carry a "Current role" badge; `shortTitle` names a project in Skills.
@@ -49,7 +49,7 @@ export const projects = [
       'Develop features in the customer web app, used to manage assets, obligations and the digital vault.',
       'Build the backend APIs that power the app.',
     ],
-    stack: ['React', 'Create React App', 'Backend APIs'],
+    stack: ['React', 'TypeScript', 'Vite', 'ASP.NET Core', 'SQL Server', 'AWS'],
     image: vaarsoAppImg,
     imageSize: { width: 1400, height: 1050 },
     imageAlt: 'Vaarso web app sign-in page: the Vaarso tree logo above email and password fields, with Sign in and Sign up buttons.',
