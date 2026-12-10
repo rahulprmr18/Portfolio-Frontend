@@ -6,7 +6,7 @@ export const skillCategories = [
   { id: 'tools', label: 'Tools', tint: 'var(--sticker-sky)' },
 ];
 
-const ALL_PROJECTS = ['bookmymeal', 'lernify', 'interview-scheduler'];
+const ALL_PROJECTS = ['lernify', 'interview-scheduler', 'bookmymeal'];
 
 // `size` controls sticker scale on the board; the main stack gets the big ones.
 export const skills = [
@@ -66,7 +66,7 @@ export const skills = [
     category: 'backend',
     size: 'm',
     note: 'Routing, middleware and input validation for REST APIs.',
-    usedIn: ['bookmymeal', 'lernify'],
+    usedIn: ['lernify', 'interview-scheduler', 'bookmymeal'],
   },
   {
     id: 'rest',
@@ -75,7 +75,7 @@ export const skills = [
     category: 'backend',
     size: 'm',
     note: 'Designing endpoints and keeping data flowing efficiently between the front end and the back end.',
-    usedIn: ['bookmymeal', 'lernify'],
+    usedIn: ['lernify', 'interview-scheduler', 'bookmymeal'],
   },
   {
     id: 'mongodb',
@@ -84,7 +84,7 @@ export const skills = [
     category: 'data',
     size: 'm',
     note: 'Document storage for my MERN projects.',
-    usedIn: ['bookmymeal', 'lernify'],
+    usedIn: ['lernify', 'interview-scheduler', 'bookmymeal'],
   },
   {
     id: 'mysql',

@@ -72,9 +72,18 @@ function ProjectRow({ project, index, open, onToggle, onHover }) {
                 ))}
               </ul>
 
-              <Button href={links.code} variant="ghost" icon="arrowUpRight" target="_blank" rel="noopener noreferrer">
-                View code on GitHub
-              </Button>
+              <div className={styles.links}>
+                {links.live && (
+                  <Button href={links.live} icon="arrowUpRight" target="_blank" rel="noopener noreferrer">
+                    Live site
+                  </Button>
+                )}
+                {links.repos.map((repo) => (
+                  <Button key={repo.url} href={repo.url} variant="ghost" icon="github" target="_blank" rel="noopener noreferrer">
+                    {repo.label}
+                  </Button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -1,8 +1,61 @@
+import learnifyImg from '../assets/img/learnify.webp';
+import paneldayImg from '../assets/img/panelday.webp';
 import bookMyMealImg from '../assets/img/bookmymeal.webp';
-import lernifyImg from '../assets/img/lernify.webp';
-import interviewImg from '../assets/img/interview-scheduler.webp';
 
+// Ids stay stable: Skills and old deep links (#project-lernify) point at them.
 export const projects = [
+  {
+    id: 'lernify',
+    title: 'Learnify',
+    subtitle: 'E-learning Platform',
+    kind: 'Web platform',
+    tint: 'var(--sticker-mint)',
+    summary:
+      'A full-stack learning platform with bite-sized video courses, saved progress, shareable certificates and an admin studio with analytics.',
+    contributions: [
+      'Course catalogue with search and filters kept in the URL, free preview lessons, and a video player for uploads and YouTube links that saves progress per lesson.',
+      'Email sign-up with a 6-digit verification code, password reset, and public certificates with one-click Add to LinkedIn.',
+      'Admin studio: KPIs and growth charts, course editing, and video uploads straight from the browser to cloud storage, past serverless size limits.',
+      'Strict TypeScript, TanStack Query with optimistic updates, lazy-loaded routes, light and dark mode, and a custom editorial design.',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express', 'MongoDB', 'Vercel Blob'],
+    image: learnifyImg,
+    imageSize: { width: 1400, height: 1050 },
+    imageAlt: 'Learnify home page: a serif headline about learning a new technology, with poster-style course covers.',
+    links: {
+      live: 'https://learnify-frontend-mu.vercel.app',
+      repos: [
+        { label: 'Frontend repo', url: 'https://github.com/rahulprmr18/Learnify-frontend' },
+        { label: 'Backend repo', url: 'https://github.com/rahulprmr18/Lernify-backend' },
+      ],
+    },
+  },
+  {
+    id: 'interview-scheduler',
+    title: 'Panelday',
+    subtitle: 'Interview Scheduler',
+    kind: 'Productivity tool',
+    tint: 'var(--sticker-butter)',
+    summary:
+      'Interview scheduling for hiring teams, designed like a train station: a drag-and-drop timetable, a live departures board and booking links for candidates.',
+    contributions: [
+      'A week calendar built from scratch: drag to create, move and resize interviews with 15-minute snapping, overlap layout and optimistic updates that roll back on conflict.',
+      'Double-booking protection for every interviewer and candidate, checked live in the form and again on the server, plus a slot finder for the whole panel.',
+      'Public booking links that show candidates only free times in their own timezone, and re-check the slot on confirm.',
+      'Split-flap departures board, scorecards, insights, command palette and keyboard shortcuts, on a Zod-validated Express API with JWT auth.',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Node.js', 'Express', 'MongoDB', 'Zod'],
+    image: paneldayImg,
+    imageSize: { width: 1400, height: 1050 },
+    imageAlt: 'Panelday landing page: the headline "Interviews that run on time" above a split-flap departures board of interviews.',
+    links: {
+      live: 'https://panelday.vercel.app',
+      repos: [
+        { label: 'Frontend repo', url: 'https://github.com/rahulprmr18/Interview_Schedular_Frontend' },
+        { label: 'Backend repo', url: 'https://github.com/rahulprmr18/Interview_Schedular_Backend' },
+      ],
+    },
+  },
   {
     id: 'bookmymeal',
     title: 'BookMyMeal',
@@ -14,55 +67,18 @@ export const projects = [
     contributions: [
       'Designed and built the admin panel: user management, the booking system and system settings.',
       'Calendar views that group bookings by type (employees, non-employees, custom) so admins can track them quickly.',
-      'Custom booking flows for both employees and non-employees.',
-      'Settings to disable future booking dates, manage cancellations and configure automated notifications.',
+      'Custom booking flows for both employees and non-employees, with Formik and Yup validation.',
+      'Settings to disable future booking dates, manage cancellations and send automated email notifications.',
     ],
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'CSS'],
+    stack: ['React', 'Redux Toolkit', 'Material UI', 'React Big Calendar', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     image: bookMyMealImg,
     imageSize: { width: 1400, height: 933 },
     imageAlt:
       'BookMyMeal admin calendar on a laptop, showing lunch and dinner bookings colour-coded by employee type.',
-    links: { code: 'https://github.com/rahulprmr18/BookMyMeal' },
-  },
-  {
-    id: 'lernify',
-    title: 'Lernify',
-    subtitle: 'E-learning Platform',
-    kind: 'Web platform',
-    tint: 'var(--sticker-mint)',
-    summary:
-      'A full-stack e-learning platform for students and instructors, with authentication, course management and an intuitive interface.',
-    contributions: [
-      'Built user authentication and course management end to end on the MERN stack.',
-      'Designed and optimised RESTful APIs for efficient data flow between the React front end and the Express back end.',
-      'A responsive React UI tailored to both students and instructors.',
-      'Scalable data storage with MongoDB.',
-    ],
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'REST'],
-    image: lernifyImg,
-    imageSize: { width: 1400, height: 1123 },
-    imageAlt: 'Lernify landing page on a tablet, with a hero section and student testimonial cards.',
-    links: { code: 'https://github.com/rahulprmr18/Lernify-backend' },
-  },
-  {
-    id: 'interview-scheduler',
-    title: 'Interview Scheduler',
-    subtitle: 'HR Calendar',
-    kind: 'Productivity tool',
-    tint: 'var(--sticker-butter)',
-    summary:
-      'A calendar-based tool that lets HR teams plan and manage interview slots without double-booking anyone.',
-    contributions: [
-      'Calendar interface with month, week, day and agenda views for planning interview slots.',
-      'Full CRUD for interview slots.',
-      'Conflict prevention, so two interviews can never overlap.',
-      'Support for multiple HR logins.',
-    ],
-    stack: ['React', 'Node.js', 'HTML', 'CSS'],
-    image: interviewImg,
-    imageSize: { width: 1400, height: 1209 },
-    imageAlt: 'Interview Scheduler week view on a desktop monitor, with a booked interview slot on Tuesday.',
-    links: { code: 'https://github.com/rahulprmr18/mern-interview-scheduler' },
+    links: {
+      live: 'https://bookmymeal-frontend.vercel.app',
+      repos: [{ label: 'Code on GitHub', url: 'https://github.com/rahulprmr18/BookMyMeal' }],
+    },
   },
 ];
 

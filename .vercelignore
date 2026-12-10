@@ -1,0 +1,4 @@
+# Vercel installs and builds in the cloud; don't upload local artifacts or secrets.
+node_modules
+dist
+.env*
