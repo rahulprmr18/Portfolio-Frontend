@@ -6,7 +6,8 @@ export const skillCategories = [
   { id: 'tools', label: 'Tools', tint: 'var(--sticker-sky)' },
 ];
 
-const ALL_PROJECTS = ['lernify', 'interview-scheduler', 'bookmymeal'];
+const ALL_PROJECTS = ['lernify', 'interview-scheduler', 'bookmymeal', 'mechcurve'];
+const FULL_STACK = ['lernify', 'interview-scheduler', 'bookmymeal'];
 
 // `size` controls sticker scale on the board; the main stack gets the big ones.
 export const skills = [
@@ -66,7 +67,7 @@ export const skills = [
     category: 'backend',
     size: 'm',
     note: 'Routing, middleware and input validation for REST APIs.',
-    usedIn: ['lernify', 'interview-scheduler', 'bookmymeal'],
+    usedIn: FULL_STACK,
   },
   {
     id: 'rest',
@@ -75,7 +76,7 @@ export const skills = [
     category: 'backend',
     size: 'm',
     note: 'Designing endpoints and keeping data flowing efficiently between the front end and the back end.',
-    usedIn: ['lernify', 'interview-scheduler', 'bookmymeal'],
+    usedIn: FULL_STACK,
   },
   {
     id: 'mongodb',
@@ -84,7 +85,7 @@ export const skills = [
     category: 'data',
     size: 'm',
     note: 'Document storage for my MERN projects.',
-    usedIn: ['lernify', 'interview-scheduler', 'bookmymeal'],
+    usedIn: FULL_STACK,
   },
   {
     id: 'mysql',
@@ -137,7 +138,8 @@ export const skills = [
     glyph: '⚡',
     category: 'tools',
     size: 's',
-    note: 'The build tool behind this portfolio: a fast dev server and optimised production builds.',
+    note: 'The build tool behind this portfolio and my recent projects: a fast dev server and optimised production builds.',
+    usedIn: ['lernify', 'interview-scheduler', 'mechcurve'],
     extras: ['This portfolio'],
   },
   {

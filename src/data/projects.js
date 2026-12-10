@@ -1,6 +1,7 @@
 import learnifyImg from '../assets/img/learnify.webp';
 import paneldayImg from '../assets/img/panelday.webp';
 import bookMyMealImg from '../assets/img/bookmymeal.webp';
+import mechCurveImg from '../assets/img/mechcurve.webp';
 
 // Ids stay stable: Skills and old deep links (#project-lernify) point at them.
 export const projects = [
@@ -78,6 +79,30 @@ export const projects = [
     links: {
       live: 'https://bookmymeal-frontend.vercel.app',
       repos: [{ label: 'Code on GitHub', url: 'https://github.com/rahulprmr18/BookMyMeal' }],
+    },
+  },
+  {
+    id: 'mechcurve',
+    title: 'MechCurve',
+    subtitle: 'Engineering Company Website',
+    kind: 'Client website',
+    tint: 'var(--sticker-sky)',
+    summary:
+      'The live website for MechCurve, a mechanical design engineering and SolidWorks training company, built to bring in enquiries from search.',
+    contributions: [
+      'A multi-page site with services, training programmes, careers, a blog and FAQs, driven from typed content files so new pages need no new code.',
+      'Built for search: every route is prerendered to static HTML with its own title, meta tags and structured data, plus a sitemap and generated social images for blog posts.',
+      'Contact form proxied through a Vercel serverless function to Google Sheets via Apps Script, so enquiries still arrive on networks that block Google scripts, plus a WhatsApp chat button.',
+      'Smooth scrolling and Framer Motion reveals that pause offscreen, a WebP image pipeline and self-hosted fonts to keep it fast.',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'SCSS', 'Tailwind CSS', 'Framer Motion', 'Vercel Functions', 'Google Apps Script'],
+    image: mechCurveImg,
+    imageSize: { width: 1400, height: 1050 },
+    imageAlt:
+      'MechCurve home page: a dark blueprint-style hero about mechanical design services, with a panel of industries served.',
+    links: {
+      live: 'https://mechcurve.com',
+      repos: [{ label: 'Code on GitHub', url: 'https://github.com/rkparmar1810-web/MechCurve' }],
     },
   },
 ];
