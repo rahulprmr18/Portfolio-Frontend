@@ -1,0 +1,202 @@
+.card {
+  position: relative;
+  border-radius: var(--radius-m);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    10px 12px 0 -1px var(--accent),
+    0 30px 60px -30px rgb(0 0 0 / 0.55);
+  transform: rotate(-2.5deg);
+  transition:
+    transform 0.7s var(--ease-spring),
+    box-shadow 0.7s var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    14px 16px 0 -1px var(--accent),
+    0 40px 70px -30px rgb(0 0 0 / 0.6);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  font-size: 0.74rem;
+  color: var(--code-dim);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a362f;
+}
+
+.dots i:first-child {
+  background: #ff6a5a;
+}
+
+.dots i:nth-child(2) {
+  background: #ffcb52;
+}
+
+.dots i:last-child {
+  background: #4fd67a;
+}
+
+.file {
+  flex: 1;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--code-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.1rem 1.15rem 0.6rem;
+  overflow-x: auto;
+  line-height: 1.85;
+  counter-reset: line;
+  font-family: inherit;
+}
+
+.line {
+  display: block;
+  white-space: pre;
+}
+
+/* Line numbers. */
+.line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.5ch;
+  text-align: right;
+  color: #5a554c;
+  user-select: none;
+}
+
+.punct {
+  color: var(--code-dim);
+}
+
+.tag {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.attr {
+  color: var(--sticker-lilac);
+}
+
+.str {
+  color: var(--sticker-mint);
+}
+
+.bool {
+  color: var(--sticker-butter);
+}
+
+/* The interactive values: dotted outline says "poke me". */
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: -0.1em 0;
+  padding: 0.05em 0.4em;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  font: inherit;
+  line-height: 1.5;
+  transition: background-color 0.25s, box-shadow 0.25s, transform 0.3s var(--ease-spring);
+  animation: nudge 3.2s var(--ease-in-out) 2.4s 2;
+}
+
+.value:hover {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.value:active {
+  transform: scale(0.94);
+}
+
+.value:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Gentle attention-getter, twice, shortly after load. */
+@keyframes nudge {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1px var(--accent),
+      0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+.valueInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  animation: bump 0.45s var(--ease-spring);
+}
+
+@keyframes bump {
+  from {
+    transform: translateY(60%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.swatch {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.15);
+}

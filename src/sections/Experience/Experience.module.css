@@ -1,0 +1,369 @@
+.experience {
+  padding-block: var(--section-space);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* ---------- About column ---------- */
+.about {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+  align-self: start;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.polaroidWrap {
+  perspective: 900px;
+  justify-self: center;
+  width: min(100%, 22rem);
+}
+
+.polaroid {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  padding: 0.85rem 0.85rem 0;
+  background: #fbf8f2;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 25px 50px -20px rgb(0 0 0 / 0.4);
+  transform: rotate(-3deg) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.polaroid:hover {
+  transition-duration: 0.15s;
+}
+
+.tape {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.8rem;
+  background: color-mix(in srgb, var(--accent) 55%, rgb(255 255 255 / 0.4));
+  transform: translateX(-50%) rotate(4deg);
+  opacity: 0.9;
+  clip-path: polygon(3% 0, 97% 4%, 100% 100%, 0 96%);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--paper-3);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Light glare that follows the tilt. */
+.glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.35), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  mix-blend-mode: soft-light;
+}
+
+.polaroid:hover .glare {
+  opacity: 1;
+}
+
+.caption {
+  padding: 0.9rem 0 1.1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1;
+  text-align: center;
+  color: #2a2620;
+}
+
+.sticker {
+  position: absolute;
+  padding: 0.45rem 0.8rem;
+  border: 1.5px solid #15130f;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #15130f;
+  box-shadow: 2px 3px 0 #15130f;
+  transform: translateZ(30px);
+}
+
+.stickerA {
+  top: 12%;
+  right: -1.6rem;
+  background: var(--sticker-butter);
+  rotate: 8deg;
+}
+
+.stickerB {
+  bottom: 20%;
+  left: -1.8rem;
+  background: var(--sticker-lilac);
+  rotate: -7deg;
+}
+
+.bio {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  color: var(--ink-2);
+}
+
+.bio p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.bio p:first-child {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.bio a {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+  margin: 0;
+  padding-left: 2.25rem;
+}
+
+/* Track + progress line. The progress is a CSS scroll-driven animation where
+   supported; elsewhere it is simply drawn in full. */
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.timeline::before {
+  background: var(--line);
+}
+
+.timeline::after {
+  background: var(--ink);
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  .timeline::after {
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 65%;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+:global(html[data-motion='off']) .timeline::after {
+  animation: none;
+}
+
+.item {
+  position: relative;
+}
+
+.node {
+  position: absolute;
+  left: calc(-2.25rem + 0.45rem + 1px);
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transform: translateX(-50%);
+}
+
+.current .node {
+  background: var(--accent);
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.itemTitle {
+  margin-top: 0.5rem;
+  font-size: var(--step-3);
+  letter-spacing: -0.045em;
+}
+
+.org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+}
+
+.highlight {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.points {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.55;
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.6rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-3);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+}
+
+/* ---------- Certifications ---------- */
+.certs {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-left: 2.25rem;
+}
+
+.certsTitle {
+  margin-bottom: 1.1rem;
+  color: var(--ink-3);
+}
+
+.certList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.cert {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border-radius: var(--radius-m);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transform: rotate(var(--r));
+  transition: transform 0.5s var(--ease-spring), box-shadow 0.3s;
+}
+
+.cert:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow:
+    inset 0 0 0 1.5px var(--ink),
+    4px 6px 0 var(--ink);
+}
+
+.cert strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.cert span:last-child {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.certBadge {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    position: static;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .polaroidWrap {
+    width: min(80%, 18rem);
+  }
+}

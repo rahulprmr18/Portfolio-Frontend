@@ -1,0 +1,19 @@
+.scribble {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s var(--ease-in-out) var(--draw-delay);
+}
+
+.drawn path {
+  stroke-dashoffset: 0;
+}
+
+:global(html[data-motion='off']) .scribble path {
+  stroke-dashoffset: 0;
+}

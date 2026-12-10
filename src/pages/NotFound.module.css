@@ -1,0 +1,73 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 6rem var(--gutter) 3rem;
+}
+
+.logo {
+  position: absolute;
+  top: 1.5rem;
+  left: var(--gutter);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.logo span {
+  width: 0.28em;
+  height: 0.28em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.inner {
+  width: min(100%, 52rem);
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.title {
+  font-size: clamp(3rem, 1.5rem + 7vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.trace {
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  border-radius: var(--radius-m);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.err {
+  color: #ff8a80;
+}
+
+.ok {
+  color: var(--sticker-mint);
+}
+
+.cta {
+  position: relative;
+}
+
+.circle {
+  position: absolute;
+  inset: -1.1rem -1.6rem;
+  width: calc(100% + 3.2rem);
+  height: calc(100% + 2.2rem);
+  color: var(--accent);
+}

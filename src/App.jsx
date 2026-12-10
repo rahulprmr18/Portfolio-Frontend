@@ -1,57 +1,53 @@
-// src/App.jsx
-import React from 'react';
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
-import Home from './pages/home/Home';
-import AboutMe from './components/aboutme/AboutMe';
-import Contact from './components/contact/Contact';
-import Footer from './components/footer/Footer';
-import Header from './components/header/Header';
-//import Hero from './components/hero/Hero';
-//import ProjectCard from './components/projectCard/ProjectCard';
-//import Skills from './components/skills/Skills';
-import { ThemeProvider } from './context/ThemeContext';
-import { Toaster } from 'react-hot-toast';
-import './App.css';
-import ErrorPage from './components/error/ErrorPage';  // Import the ErrorPage component
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { PreferencesProvider } from './context/PreferencesContext';
+import Cursor from './components/Cursor/Cursor';
+import Home from './pages/Home';
 
-function ScrollToSection() {
-  const location = useLocation();
+// The 404 page is rarely needed, so it's split into its own chunk.
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-  React.useEffect(() => {
-    const hash = location.hash;
-    if (hash) {
-      const element = document.querySelector(hash);
-      if (element) {
-        const headerOffset = document.querySelector('.header')?.offsetHeight || 0;
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = elementPosition - headerOffset;
-        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-      }
-    }
-  }, [location]);
+// Old URLs from the previous version of the site still land on the right section.
+const ROUTES = {
+  '/': null,
+  '/home': null,
+  '/index.html': null,
+  '/projects': 'work',
+  '/skills': 'skills',
+  '/contact': 'contact',
+};
 
-  return null;
+function resolveRoute() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  return path in ROUTES ? { page: 'home', section: ROUTES[path] } : { page: 'not-found' };
 }
 
-function App() {
+export default function App() {
+  const [route] = useState(resolveRoute);
+
+  // Flips html[data-loaded], which the hero's entrance animations key off.
+  const markLoaded = useCallback(() => {
+    document.documentElement.dataset.loaded = 'true';
+  }, []);
+
+  useEffect(() => {
+    if (route.page !== 'home' || !window.location.pathname.match(/[^/]/)) return;
+    window.history.replaceState(null, '', route.section ? `/#${route.section}` : '/');
+    if (route.section) document.getElementById(route.section)?.scrollIntoView();
+  }, [route]);
+
   return (
-    <ThemeProvider>
-      <Router>
-        <ScrollToSection /> {/* Smooth scroll on route change */}
-        <Header />
-        <Toaster />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/home" element={<Home />} />
-          <Route path="/projects" element={<Home />} />
-          <Route path="/skills" element={<Home />} />
-          <Route path="/contact" element={<Home />} />
-          <Route path="*" element={<ErrorPage />} /> {/* Show error page for unknown routes */}
-        </Routes>
-        <Footer />
-      </Router>
-    </ThemeProvider>
+    <PreferencesProvider>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      {route.page === 'home' ? (
+        <Home onIntroDone={markLoaded} />
+      ) : (
+        <Suspense fallback={null}>
+          <NotFound onReady={markLoaded} />
+        </Suspense>
+      )}
+      <Cursor />
+    </PreferencesProvider>
   );
 }
-
-export default App;

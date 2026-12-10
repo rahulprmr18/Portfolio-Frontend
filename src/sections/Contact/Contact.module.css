@@ -1,0 +1,438 @@
+.contact {
+  padding-block: var(--section-space);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: start;
+}
+
+/* ---------- Direct contact ---------- */
+.label {
+  color: var(--ink-3);
+  margin-bottom: 0.75rem;
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  text-align: left;
+}
+
+.emailText {
+  font-size: clamp(1.6rem, 0.9rem + 2.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+
+.email:hover .emailText {
+  color: var(--ink-2);
+}
+
+.copyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-spring);
+}
+
+.email:hover .copyBadge {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.copied {
+  background: #22c55e;
+  color: #0b2615;
+}
+
+.emailScribble {
+  width: min(100%, 26rem);
+  margin-top: 0.4rem;
+  color: var(--accent);
+}
+
+.links {
+  display: grid;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: padding 0.45s var(--ease-out), color 0.3s;
+}
+
+.linkIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ink-2);
+}
+
+.linkLabel {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+}
+
+.linkDetail {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+}
+
+.linkArrow {
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.link:hover {
+  padding-left: 0.9rem;
+}
+
+.link:hover .linkArrow {
+  transform: rotate(45deg) scale(1.15);
+}
+
+/* ---------- Form ---------- */
+.formCard {
+  display: grid;
+  gap: 1.35rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-l);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.formNote {
+  color: var(--ink-3);
+}
+
+.field {
+  position: relative;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 1.55rem 1rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  resize: vertical;
+  transition: box-shadow 0.25s;
+}
+
+textarea.input {
+  min-height: 9rem;
+}
+
+.input:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+
+.input:focus {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.input[readonly] {
+  opacity: 0.65;
+}
+
+/*
+ * Browser autofill paints its own blue/yellow background. A huge inset shadow
+ * covers it so autofilled fields stay on-brand. Separate rules on purpose:
+ * one unknown pseudo-class would void a combined selector list.
+ */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    inset 0 0 0 100px var(--paper);
+  transition: background-color 9999s ease-out;
+}
+
+.input:-webkit-autofill:focus {
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent),
+    inset 0 0 0 100px var(--paper);
+}
+
+.input:autofill {
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    inset 0 0 0 100px var(--paper);
+}
+
+/* Floating label: sits inside the field, shrinks up on focus or once filled. */
+.fieldLabel {
+  position: absolute;
+  left: 1rem;
+  top: 1.05rem;
+  color: var(--ink-3);
+  font-size: 1.05rem;
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.3s var(--ease-out), color 0.3s;
+}
+
+.input:focus + .fieldLabel,
+.input:not(:placeholder-shown) + .fieldLabel {
+  transform: translateY(-0.6rem) scale(0.74);
+  color: var(--ink-2);
+}
+
+.fieldMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fieldMeta:empty {
+  display: none;
+}
+
+.error,
+.hint {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #c2261c;
+  font-weight: 500;
+}
+
+[data-theme='dark'] .error {
+  color: #ff8a80;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+
+.invalid .input {
+  box-shadow: inset 0 0 0 1.5px #c2261c;
+  animation: shake 0.4s var(--ease-out);
+}
+
+[data-theme='dark'] .invalid .input {
+  box-shadow: inset 0 0 0 1.5px #ff8a80;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+.submitRow {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.submit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.6rem;
+  padding: 0.4rem 0.45rem 0.4rem 1.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: color 0.35s, scale 0.2s;
+}
+
+.submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.submit:hover::before,
+.submit:focus-visible::before {
+  transform: none;
+}
+
+.submit:hover,
+.submit:focus-visible {
+  color: var(--on-accent);
+}
+
+.submit:active {
+  scale: 0.98;
+}
+
+.submit[data-busy='true'] {
+  cursor: progress;
+}
+
+.submitIcon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.2rem;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.submit:hover .submitIcon {
+  transform: rotate(-45deg);
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.statusArea:empty {
+  display: none;
+}
+
+.slow,
+.formError {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-s);
+}
+
+.slow {
+  background: color-mix(in srgb, var(--sticker-butter) 55%, var(--paper));
+  color: #3d3005;
+}
+
+.formError {
+  background: color-mix(in srgb, #ff8a80 35%, var(--paper));
+  color: var(--ink);
+}
+
+.formError a {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* ---------- Success ---------- */
+.success {
+  justify-items: start;
+  animation: pop 0.6s var(--ease-spring);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #0b2615;
+  font-size: 1.7rem;
+}
+
+.successIcon svg path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: tick 0.6s var(--ease-out) 0.25s forwards;
+}
+
+@keyframes tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.successTitle {
+  font-size: var(--step-3);
+}
+
+.success p {
+  color: var(--ink-2);
+}
+
+.textButton {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

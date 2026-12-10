@@ -1,0 +1,111 @@
+.footer {
+  position: relative;
+  padding-top: clamp(4rem, 8vw, 6rem);
+  padding-bottom: 1.5rem;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 28rem) 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.note {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 1.15rem;
+  transition: transform 0.45s var(--ease-spring), background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.social:hover,
+.social:focus-visible {
+  transform: translateY(-4px) rotate(-8deg);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.toTop {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.5rem;
+}
+
+.toTop svg {
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.toTop:hover svg {
+  transform: translateY(-4px);
+}
+
+/* Giant name. Each letter hops on hover. */
+.wordmark {
+  display: flex;
+  justify-content: space-between;
+  margin-block: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 2vw, 1.5rem);
+  font-size: min(15.2vw, 13.4rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  font-variation-settings: 'opsz' 96;
+  user-select: none;
+}
+
+.wordmark span {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-spring), color 0.3s;
+}
+
+.wordmark span:hover {
+  transform: translateY(-0.12em) rotate(-4deg);
+  color: var(--accent);
+  transition-duration: 0.25s;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: var(--ink-3);
+}
+
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr auto;
+  }
+
+  .note {
+    grid-column: 1 / -1;
+  }
+
+  .socials {
+    justify-content: flex-start;
+  }
+}

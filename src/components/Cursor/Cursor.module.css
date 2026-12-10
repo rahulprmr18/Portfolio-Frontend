@@ -1,0 +1,100 @@
+/* Difference blending keeps the cursor visible on any background. */
+.blend {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.blend[data-visible='true'] {
+  opacity: 1;
+}
+
+.dot,
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.dot span,
+.ring span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.4s var(--ease-out), opacity 0.3s;
+}
+
+.dot span {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #fff;
+}
+
+.ring span {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid #fff;
+}
+
+.blend[data-state='link'] .ring span {
+  transform: scale(1.7);
+  background: #fff;
+}
+
+.blend[data-state='link'] .dot span {
+  transform: scale(0);
+}
+
+.blend[data-pressed='true'] .ring span {
+  transform: scale(0.75);
+}
+
+.blend[data-state='link'][data-pressed='true'] .ring span {
+  transform: scale(1.4);
+}
+
+.blend[data-state='label'] span,
+.blend[data-state='text'] span {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* Labelled state: an accent bubble with a word, e.g. "Open" over a project. */
+.bubbleWrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bubble {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.bubbleWrap[data-state='label'][data-visible='true'] .bubble {
+  transform: scale(1);
+}

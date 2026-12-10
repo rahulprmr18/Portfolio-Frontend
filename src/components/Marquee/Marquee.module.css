@@ -1,0 +1,77 @@
+.marquee {
+  position: relative;
+  display: grid;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  overflow: hidden;
+}
+
+.tape {
+  grid-area: 1 / 1;
+  width: 112vw;
+  margin-left: -6vw;
+  padding-block: 0.9rem;
+  overflow: hidden;
+  font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.accent {
+  z-index: 1;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: rotate(-2.2deg);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(2.4deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+
+.tape:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.group li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.star {
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline: 1.1em;
+  animation: spin 6s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

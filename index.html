@@ -1,11 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="tangerine" data-motion="on">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <title>Rahul Parmar — Frontend Developer (React.js)</title>
+    <meta
+      name="description"
+      content="Rahul Parmar is a frontend developer who builds accessible, animated React interfaces. Explore his projects, skills and experience, and get in touch."
+    />
+    <meta name="author" content="Rahul Parmar" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2eee6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Social previews. Swap the og:image path for an absolute URL once the site has a domain. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rahul Parmar — Frontend Developer (React.js)" />
+    <meta
+      property="og:description"
+      content="Playful, accessible React interfaces. Projects, skills, experience and contact."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rahul Parmar",
+        "jobTitle": "Frontend Developer",
+        "knowsAbout": ["React.js", "JavaScript", "CSS", "HTML", "Node.js", "Express.js", "MongoDB"],
+        "alumniOf": "Dr. Jivraj Mehta Institute of Technology",
+        "address": { "@type": "PostalAddress", "addressRegion": "Gujarat", "addressCountry": "IN" },
+        "sameAs": [
+          "https://github.com/rahulprmr18",
+          "https://www.linkedin.com/in/rahul-parmar-36281b196"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
+    <!-- Apply saved preferences before first paint so there is no flash of the wrong theme. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = JSON.parse(localStorage.getItem('rp:prefs') || '{}');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          root.dataset.theme = saved.theme || (dark ? 'dark' : 'light');
+          root.dataset.accent = saved.accent || 'tangerine';
+          root.dataset.motion = (typeof saved.motion === 'boolean' ? saved.motion : !reduce) ? 'on' : 'off';
+        } catch (e) {}
+        // Safety net: never leave the intro hidden if something goes wrong.
+        setTimeout(function () { root.dataset.loaded = 'true'; }, 4000);
+      })();
+    </script>
   </head>
   <body>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6">
+        <h1>Rahul Parmar — Frontend Developer (React.js)</h1>
+        <p>This portfolio is interactive and needs JavaScript. Meanwhile, here are the essentials:</p>
+        <ul>
+          <li><a href="/RAHUL_PARMAR_RESUME.pdf">Resume (PDF)</a></li>
+          <li><a href="https://github.com/rahulprmr18">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/rahul-parmar-36281b196">LinkedIn</a></li>
+          <li><a href="mailto:rkparmar1810@gmail.com">rkparmar1810@gmail.com</a></li>
+        </ul>
+      </main>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

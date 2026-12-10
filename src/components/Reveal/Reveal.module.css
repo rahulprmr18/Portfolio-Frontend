@@ -1,0 +1,65 @@
+.reveal {
+  --reveal-duration: 1s;
+  transition:
+    opacity var(--reveal-duration) var(--ease-out) var(--reveal-delay),
+    transform var(--reveal-duration) var(--ease-out) var(--reveal-delay),
+    clip-path var(--reveal-duration) var(--ease-out) var(--reveal-delay);
+}
+
+.up {
+  opacity: 0;
+  transform: translate3d(0, 2.5rem, 0);
+}
+
+.fade {
+  opacity: 0;
+}
+
+.scale {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.mask {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 30%, 0);
+}
+
+.in.up,
+.in.fade,
+.in.scale {
+  opacity: 1;
+  transform: none;
+}
+
+.in.mask {
+  clip-path: inset(-10% -5% -15% -5%);
+  transform: none;
+}
+
+/* Word-by-word */
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 0.9s var(--ease-out) var(--reveal-delay);
+}
+
+.words.in .word {
+  transform: none;
+}
+
+/* Visitors who switched motion off see everything immediately. */
+:global(html[data-motion='off']) .reveal,
+:global(html[data-motion='off']) .word {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
