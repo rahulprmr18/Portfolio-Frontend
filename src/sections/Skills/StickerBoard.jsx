@@ -27,10 +27,10 @@ export default function StickerBoard({ skills, filter, selectedId, onSelect, mod
   const [order, setOrder] = useState(() => skills.map((s) => s.id));
   const [fontsReady, setFontsReady] = useState(false);
 
-  // Gentle, deterministic tilt per sticker so the board looks hand-placed.
+  // Straight in the tidy grid; only a scattered board gets a gentle, deterministic tilt.
   const rotations = useMemo(
-    () => Object.fromEntries(skills.map((s, i) => [s.id, ((i * 47) % 13) - 6])),
-    [skills],
+    () => Object.fromEntries(skills.map((s, i) => [s.id, mode === 'scatter' ? ((i * 47) % 13) - 6 : 0])),
+    [skills, mode],
   );
 
   useEffect(() => {

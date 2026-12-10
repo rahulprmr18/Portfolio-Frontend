@@ -9,15 +9,17 @@ export const timeline = [
     points: [
       'Work across the stack on Vaarso, the company’s AI-powered platform for wealth management, estate planning and a secure digital vault, built for families in India.',
       [
-        'Build and maintain the public ',
+        'Build the public ',
         { label: 'website', href: 'https://vaarso.ai' },
-        ' and develop features in the customer ',
+        ' and the customer ',
         { label: 'web app', href: 'https://app.vaarso.ai' },
-        '.',
+        ' in React and TypeScript: 25+ screens, including add/edit forms for 20 asset types.',
       ],
-      'Build the backend APIs that power the product.',
+      'Develop 120+ REST endpoints in ASP.NET Core (.NET 8), Entity Framework Core and SQL Server, with live notifications over Server-Sent Events.',
+      'Secure financial and identity data with deny-by-default authorisation, encryption with audit logs, and Razorpay payment verification.',
+      'Write and maintain 3,300+ automated tests, and the GitHub Actions pipelines that run them before AWS deployment.',
     ],
-    tags: ['React', 'Vite', 'Backend APIs', 'Fintech'],
+    tags: ['React', 'TypeScript', '.NET 8', 'SQL Server', 'AWS', 'Fintech'],
   },
   {
     id: 'rishabh',
@@ -25,12 +27,10 @@ export const timeline = [
     title: 'Full Stack Intern',
     org: 'Rishabh Software · Vadodara',
     points: [
-      'Completed an intensive, project-based internship focused on MERN stack development.',
-      'Built scalable applications hands-on with MongoDB, Express.js, React and Node.js, on both the front end and the back end.',
-      'Strengthened my programming fundamentals in JavaScript and Java.',
-      'Worked in a team setting, practising professional communication and collaboration.',
+      'Completed a project-based internship in MERN stack development.',
+      'Built full-stack applications with MongoDB, Express.js, React and Node.js, on both the front end and the back end.',
     ],
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Java'],
+    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
   },
   {
     id: 'degree',

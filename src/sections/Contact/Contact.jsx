@@ -2,7 +2,6 @@ import { profile, socials } from '../../data/profile';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import Reveal from '../../components/Reveal/Reveal';
-import Scribble from '../../components/Scribble/Scribble';
 import Icon from '../../components/Icon';
 import ContactForm from './ContactForm';
 import styles from './Contact.module.css';
@@ -30,7 +29,7 @@ export default function Contact() {
           }
         >
           <p>
-            I’m looking for frontend and React.js roles. Email is the quickest way to reach me, and the form works too.
+            I’m open to full-stack and React roles. Email is the quickest way to reach me, and the form works too.
           </p>
         </SectionHeader>
 
@@ -53,7 +52,6 @@ export default function Contact() {
             <p className="visually-hidden" role="status">
               {copied ? 'Email address copied to clipboard.' : ''}
             </p>
-            <Scribble shape="underline" className={styles.emailScribble} delay={300} />
 
             <ul role="list" className={styles.links}>
               <li>

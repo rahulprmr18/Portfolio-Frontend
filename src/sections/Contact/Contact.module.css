@@ -61,12 +61,6 @@
   color: #0b2615;
 }
 
-.emailScribble {
-  width: min(100%, 26rem);
-  margin-top: 0.4rem;
-  color: var(--accent);
-}
-
 .links {
   display: grid;
   margin: clamp(2rem, 4vw, 3rem) 0 0;

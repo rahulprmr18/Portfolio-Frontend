@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { skillCategories, skills } from '../../data/skills';
 import { projectById } from '../../data/projects';
-import { useFinePointer } from '../../hooks/useMediaQuery';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import Reveal from '../../components/Reveal/Reveal';
-import Scribble from '../../components/Scribble/Scribble';
 import Icon from '../../components/Icon';
 import StickerBoard from './StickerBoard';
 import styles from './Skills.module.css';
@@ -14,9 +12,8 @@ const FILTERS = [{ id: 'all', label: 'All' }, ...skillCategories];
 export default function Skills() {
   const [selectedId, setSelectedId] = useState('react');
   const [filter, setFilter] = useState('all');
-  // 'auto' = scattered on wide boards, tidy on narrow ones.
-  const [layout, setLayout] = useState({ mode: 'auto', seed: 7 });
-  const fine = useFinePointer();
+  // Always a tidy grid; bumping the seed lets "Reset layout" undo any dragging.
+  const [layout, setLayout] = useState({ mode: 'tidy', seed: 7 });
   const selected = skills.find((s) => s.id === selectedId);
 
   return (
@@ -32,10 +29,7 @@ export default function Skills() {
             </>
           }
         >
-          <p>
-            {fine ? 'Drag the stickers around, tidy them up' : 'Filter the stickers'}, or pick one to see where I’ve
-            actually used it. No made-up percentage bars, promise.
-          </p>
+          <p>Filter by area, or pick a skill to see where I’ve used it in my work and projects.</p>
         </SectionHeader>
 
         <div className={styles.layout}>
@@ -60,12 +54,9 @@ export default function Skills() {
                 <button
                   type="button"
                   className={styles.action}
-                  onClick={() => setLayout((l) => ({ mode: 'scatter', seed: l.seed + 1 }))}
+                  onClick={() => setLayout((l) => ({ mode: 'tidy', seed: l.seed + 1 }))}
                 >
-                  <Icon name="shuffle" /> Shuffle
-                </button>
-                <button type="button" className={styles.action} onClick={() => setLayout((l) => ({ ...l, mode: 'tidy' }))}>
-                  <Icon name="grid" /> Tidy up
+                  <Icon name="grid" /> Reset layout
                 </button>
               </div>
             </div>
@@ -79,12 +70,6 @@ export default function Skills() {
                 mode={layout.mode}
                 seed={layout.seed}
               />
-              {fine && (
-                <p className={styles.dragHint} aria-hidden="true">
-                  <Scribble shape="arrowUp" className={styles.dragHintArrow} />
-                  go on, drag one
-                </p>
-              )}
             </div>
           </Reveal>
 

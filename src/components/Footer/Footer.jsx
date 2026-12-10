@@ -15,8 +15,7 @@ export default function Footer() {
       <div className="container">
         <div className={styles.top}>
           <p className={styles.note}>
-            Designed and built from scratch with React and Vite. No UI kits, no animation libraries: just components,
-            CSS and a lot of care.
+            Designed and built from scratch with React and Vite.
           </p>
 
           <ul role="list" className={styles.socials} aria-label="Social profiles">

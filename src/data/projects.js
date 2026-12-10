@@ -46,8 +46,11 @@ export const projects = [
     summary:
       'The product itself: an AI-powered platform where families bring their physical, financial and digital assets together, plan their estate and keep documents in a secure digital vault.',
     contributions: [
-      'Develop features in the customer web app, used to manage assets, obligations and the digital vault.',
-      'Build the backend APIs that power the app.',
+      'Build 25+ screens in React 19 and TypeScript, including add/edit forms for 20 asset types, responsive from phone to wide screens.',
+      'Develop 120+ REST endpoints in ASP.NET Core (.NET 8), Entity Framework Core and SQL Server, using MediatR (CQRS).',
+      'Secure financial data: OTP and Google sign-in with JWT, deny-by-default authorisation, encrypted credentials with audit logs, and Razorpay signature checks.',
+      'Implement banking-standard calculations (RD maturity, EMI-based loan tenure, net-worth history) and scheduled jobs for accruals and snapshots.',
+      'Write and maintain 3,300+ automated tests (xUnit, Vitest) and GitHub Actions pipelines for tests, audits and secret scans.',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'ASP.NET Core', 'SQL Server', 'AWS'],
     image: vaarsoAppImg,

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { PreferencesProvider } from './context/PreferencesContext';
-import Cursor from './components/Cursor/Cursor';
 import Home from './pages/Home';
 
 // The 404 page is rarely needed, so it's split into its own chunk.
@@ -47,7 +46,6 @@ export default function App() {
           <NotFound onReady={markLoaded} />
         </Suspense>
       )}
-      <Cursor />
     </PreferencesProvider>
   );
 }
