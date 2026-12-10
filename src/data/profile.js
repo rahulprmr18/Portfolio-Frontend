@@ -16,7 +16,7 @@ export const profile = {
     'Computer engineer turned frontend developer. I care about the small things: how a button feels when you press it, how a layout breathes on a phone, and whether a screen reader can follow along.',
   heroWords: ['alive.', 'effortless.', 'delightful.', 'fast.', 'human.'],
   bio: [
-    'I graduated in Computer Engineering in 2023 and spent six months as a full-stack intern at Rishabh Software, shipping features across the MERN stack. Since 2025 I’ve been a Full Stack Developer at Vaarso, working on its website, its customer web app and the APIs behind them.',
+    'I graduated in Computer Engineering in 2023 and spent six months as a full-stack intern at Rishabh Software, shipping features across the MERN stack. Since April 2025 I’ve been a Full Stack Developer at Vaarso, working on its website, its customer web app and the APIs behind them.',
     'Somewhere between the APIs and the databases I realised my favourite part was always the interface: the part people actually touch. Now I focus on React, with enough back-end experience to build the whole feature when it calls for it.',
   ],
 };
@@ -39,7 +39,7 @@ export const socials = [
 ];
 
 export const stats = [
-  { value: 2, label: 'Live products I build at Vaarso: the website and the web app' },
+  { value: 1.5, decimals: 1, suffix: '+ yrs', label: 'Full Stack Developer at Vaarso, since April 2025' },
   { value: 3, label: 'Full-stack projects built end to end' },
   { value: 8.98, decimals: 2, label: 'CGPA, B.E. Computer Engineering' },
   { value: 0, label: 'UI or animation libraries used to build this site' },

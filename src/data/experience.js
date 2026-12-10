@@ -1,7 +1,7 @@
 export const timeline = [
   {
     id: 'vaarso',
-    period: '2025 – Present',
+    period: 'Apr 2025 – Present',
     title: 'Full Stack Developer',
     org: 'Vaarso.ai',
     current: true,
