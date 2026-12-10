@@ -3,25 +3,41 @@
   Source for public/RAHUL_PARMAR_RESUME.pdf (one A4 page).
   To update: edit this file, open it in Chrome, Print → Save as PDF, A4, margins "None",
   "Background graphics" on, then replace public/RAHUL_PARMAR_RESUME.pdf.
+  Font: Computer Modern Serif (CMU, SIL Open Font License), stored in ./fonts.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Rahul Parmar – Full Stack Developer – Resume</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
+      @font-face {
+        font-family: 'CMU Serif';
+        src: url('fonts/cmunrm.woff') format('woff');
+        font-weight: normal;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'CMU Serif';
+        src: url('fonts/cmunbx.woff') format('woff');
+        font-weight: bold;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'CMU Serif';
+        src: url('fonts/cmunti.woff') format('woff');
+        font-weight: normal;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: 'CMU Serif';
+        src: url('fonts/cmunbi.woff') format('woff');
+        font-weight: bold;
+        font-style: italic;
+      }
+
       @page {
         size: A4;
         margin: 0;
-      }
-      :root {
-        --ink: #16130f;
-        --ink-2: #3b3732;
-        --muted: #6b665f;
-        --rule: #d9d4cc;
-        --accent: #e8501f;
       }
       * {
         box-sizing: border-box;
@@ -34,21 +50,20 @@
       body {
         width: 210mm;
         min-height: 297mm;
-        padding: 10mm 13mm 8mm;
-        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        font-size: 8.7pt;
-        line-height: 1.38;
-        color: var(--ink-2);
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        padding: 11mm 14mm 9mm;
+        font-family: 'CMU Serif', 'Latin Modern Roman', 'Times New Roman', serif;
+        font-size: 10.2pt;
+        line-height: 1.2;
+        color: #000;
       }
       a {
         color: inherit;
-        text-decoration: none;
+        text-decoration: underline;
+        text-decoration-thickness: 0.5pt;
+        text-underline-offset: 1.5pt;
       }
       h1,
       h2,
-      h3,
       p,
       ul {
         margin: 0;
@@ -56,275 +71,178 @@
 
       /* Header */
       header {
-        padding-bottom: 2.6mm;
-        border-bottom: 1.6pt solid var(--ink);
-      }
-      .title-row {
-        display: flex;
-        align-items: baseline;
-        gap: 4mm;
+        text-align: center;
       }
       h1 {
-        font-size: 22pt;
-        font-weight: 800;
-        letter-spacing: -0.03em;
+        font-size: 25pt;
+        font-weight: bold;
         line-height: 1;
-        color: var(--ink);
-      }
-      .role {
-        font-size: 10.5pt;
-        font-weight: 600;
-        color: var(--accent);
       }
       .contact {
-        margin-top: 2mm;
-        font-size: 8.4pt;
-        line-height: 1.55;
-        color: var(--ink-2);
-        white-space: nowrap;
+        margin-top: 1.4mm;
+        font-size: 10pt;
       }
-      .contact a {
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .sep {
-        color: var(--rule);
-        padding: 0 0.6mm;
+      .bar {
+        padding: 0 1.1mm;
       }
 
       /* Sections */
       section {
-        margin-top: 3.4mm;
+        margin-top: 4.2mm;
       }
       h2 {
-        display: flex;
-        align-items: center;
-        gap: 2.5mm;
-        margin-bottom: 1.6mm;
-        font-size: 8pt;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink);
+        margin-bottom: 1.4mm;
+        padding-bottom: 0.5mm;
+        border-bottom: 0.6pt solid #000;
+        font-size: 12.5pt;
+        font-weight: normal;
+        font-variant: small-caps;
+        letter-spacing: 0.01em;
       }
-      h2::after {
-        content: '';
-        flex: 1;
-        height: 0.6pt;
-        background: var(--rule);
+      .entries {
+        padding-left: 2.8mm;
       }
-      .summary {
-        font-size: 8.9pt;
-        line-height: 1.45;
-        color: var(--ink-2);
+      .entry + .entry {
+        margin-top: 1.8mm;
       }
-      .summary strong {
-        color: var(--ink);
-        font-weight: 600;
-      }
-
-      .item + .item {
-        margin-top: 2.2mm;
-      }
-      .item-head {
+      .row {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 4mm;
       }
-      h3 {
-        font-size: 9.8pt;
-        font-weight: 700;
-        color: var(--ink);
-        letter-spacing: -0.01em;
-      }
-      h3 .org {
-        font-weight: 500;
-        color: var(--ink-2);
-      }
-      .meta {
+      .row > :last-child {
         flex: none;
-        font-size: 8.3pt;
-        font-weight: 500;
-        color: var(--muted);
-        white-space: nowrap;
+        text-align: right;
       }
-      .meta a,
-      .links a {
-        color: var(--accent);
-        font-weight: 600;
+      .title {
+        font-size: 10.8pt;
+        font-weight: bold;
       }
-      .tech {
-        margin-top: 0.5mm;
-        font-size: 8.1pt;
-        color: var(--muted);
+      .sub {
+        font-size: 9.8pt;
+        font-style: italic;
       }
       ul {
-        margin-top: 0.8mm;
-        padding-left: 3.6mm;
+        margin-top: 0.6mm;
+        padding-left: 5.2mm;
+        font-size: 9.9pt;
       }
       li {
-        padding-left: 0.6mm;
+        padding-left: 0.4mm;
       }
       li + li {
-        margin-top: 0.3mm;
+        margin-top: 0.4mm;
       }
       li::marker {
-        color: var(--accent);
+        font-size: 0.8em;
       }
 
-      .skills {
-        display: grid;
-        grid-template-columns: 22mm 1fr;
-        row-gap: 0.5mm;
-      }
-      .skills dt {
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .skills dd {
-        margin: 0;
-      }
-
-      .two-col {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 8mm;
-      }
-      .plain {
-        font-size: 8.8pt;
-      }
-      .plain strong {
-        color: var(--ink);
-        font-weight: 600;
+      .skills p + p {
+        margin-top: 0.4mm;
       }
     </style>
   </head>
   <body>
     <header>
-      <div class="title-row">
-        <h1>Rahul Parmar</h1>
-        <p class="role">Full Stack Developer · React, TypeScript, Node.js</p>
-      </div>
-      <div class="contact">
-        <a href="mailto:rahulkprmr@gmail.com">rahulkprmr@gmail.com</a><span class="sep">|</span><a href="tel:+919265424895">+91 92654 24895</a><span class="sep">|</span>Gujarat, India<br />
-        <a href="https://rahulparmar.vercel.app">rahulparmar.vercel.app</a><span class="sep">|</span><a href="https://github.com/rahulprmr18">github.com/rahulprmr18</a><span class="sep">|</span><a href="https://www.linkedin.com/in/rahul-parmar-36281b196/">linkedin.com/in/rahul-parmar-36281b196</a>
-      </div>
+      <h1>Rahul Parmar</h1>
+      <p class="contact">
+        +91 92654 24895<span class="bar">|</span><a href="mailto:rahulkprmr@gmail.com">rahulkprmr@gmail.com</a><span class="bar">|</span>Gujarat, India<span class="bar">|</span><a href="https://rahulparmar.vercel.app">Portfolio</a><span class="bar">|</span><a href="https://www.linkedin.com/in/rahul-parmar-36281b196/">LinkedIn</a><span class="bar">|</span><a href="https://github.com/rahulprmr18">GitHub</a>
+      </p>
     </header>
 
     <section>
-      <h2>Summary</h2>
-      <p class="summary">
-        <strong>Full Stack Developer at Vaarso</strong>, building the company website, the customer web app and the backend APIs for an
-        AI-powered wealth and legacy platform. Builds React and TypeScript front ends on Node.js, Express and MongoDB, with a focus on fast,
-        accessible interfaces and reliable APIs. B.E. in Computer Engineering (CGPA 8.98).
-      </p>
-    </section>
-
-    <section>
       <h2>Experience</h2>
-      <div class="item">
-        <div class="item-head">
-          <h3>Full Stack Developer <span class="org">· Vaarso.ai</span></h3>
-          <p class="meta">Apr 2025 – Present</p>
+      <div class="entries">
+        <div class="entry">
+          <div class="row"><span class="title">Full Stack Developer</span><span>Apr. 2025 – Present</span></div>
+          <div class="row sub"><span>Vaarso.ai</span></div>
+          <ul>
+            <li>Full-stack developer on <b>Vaarso</b>, an <b>AI-powered platform</b> for <b>wealth management</b>, <b>estate planning</b> and a secure <b>digital vault</b>, used by families across India.</li>
+            <li>Build and maintain the public website, <a href="https://vaarso.ai">vaarso.ai</a>, with <b>React</b> and <b>Vite</b>, and ship features in the customer web app, <a href="https://app.vaarso.ai">app.vaarso.ai</a>.</li>
+            <li>Build the <b>backend APIs</b> that power the product and work across the <b>full stack</b>.</li>
+          </ul>
         </div>
-        <ul>
-          <li>Work across the stack on Vaarso, an AI-powered platform for wealth management, estate planning and a secure digital vault, used by families across India.</li>
-          <li>Build and maintain the public website, <a href="https://vaarso.ai">vaarso.ai</a> (React, Vite), and develop features in the customer web app, <a href="https://app.vaarso.ai">app.vaarso.ai</a> (React).</li>
-          <li>Build the backend APIs that power the product.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <div class="item-head">
-          <h3>Full Stack Intern <span class="org">· Rishabh Software, Vadodara</span></h3>
-          <p class="meta">Jan 2024 – Jun 2024</p>
+        <div class="entry">
+          <div class="row"><span class="title">Full Stack Intern</span><span>Jan. 2024 – Jun. 2024</span></div>
+          <div class="row sub"><span>Rishabh Software</span><span>Vadodara, Gujarat</span></div>
+          <ul>
+            <li>Completed an intensive, project-based internship in <b>MERN stack</b> development (<a href="https://drive.google.com/file/d/1V-1rxoz3qeNjCUUcglKxU_KQQo5RzPpC/view?usp=drivesdk">certificate</a>).</li>
+            <li>Built applications with <b>MongoDB</b>, <b>Express.js</b>, <b>React</b> and <b>Node.js</b>, working on both the front end and the back end.</li>
+            <li>Strengthened fundamentals in <b>JavaScript</b> and <b>Java</b> while working in a team.</li>
+          </ul>
         </div>
-        <ul>
-          <li>Completed an intensive, project-based internship in MERN stack development (<a class="links" href="https://drive.google.com/file/d/1V-1rxoz3qeNjCUUcglKxU_KQQo5RzPpC/view?usp=drivesdk"><b style="color: var(--accent)">certificate</b></a>).</li>
-          <li>Built applications with MongoDB, Express.js, React and Node.js, working on both the front end and the back end.</li>
-          <li>Strengthened fundamentals in JavaScript and Java while working in a team.</li>
-        </ul>
       </div>
     </section>
 
     <section>
       <h2>Projects</h2>
-      <div class="item">
-        <div class="item-head">
-          <h3>Panelday <span class="org">· Interview scheduling for hiring teams</span></h3>
-          <p class="meta"><a href="https://panelday.vercel.app">panelday.vercel.app</a> · <a href="https://github.com/rahulprmr18/Interview_Schedular_Frontend">Frontend</a> · <a href="https://github.com/rahulprmr18/Interview_Schedular_Backend">Backend</a></p>
+      <div class="entries">
+        <div class="entry">
+          <div class="row"><span class="title">Panelday – Interview Scheduling Platform</span><span><a href="https://panelday.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/Interview_Schedular_Frontend">Frontend</a> / <a href="https://github.com/rahulprmr18/Interview_Schedular_Backend">Backend</a></span></div>
+          <div class="row sub"><span>React, TypeScript, Node.js, Express, MongoDB, Zod</span></div>
+          <ul>
+            <li>Built a <b>drag-and-drop week calendar</b> from scratch (create, move and resize with <b>15-minute snapping</b> and overlap layout), with <b>optimistic updates</b> that roll back on conflict.</li>
+            <li>Prevented <b>double-booking</b> for every interviewer and candidate with live and <b>server-side checks</b>, plus a <b>slot finder</b> across the whole panel’s working hours.</li>
+            <li>Added <b>public booking links</b> shown in the candidate’s timezone, a live <b>split-flap departures board</b>, <b>scorecards</b> and <b>hiring insights</b>.</li>
+          </ul>
         </div>
-        <p class="tech">React · TypeScript · Tailwind CSS · TanStack Query · Node.js · Express · MongoDB · Zod · JWT</p>
-        <ul>
-          <li>Built a drag-and-drop week calendar from scratch (create, move and resize with 15-minute snapping and overlap layout), with optimistic updates that roll back on conflict.</li>
-          <li>Prevented double-booking for every interviewer and candidate with live and server-side checks, plus a slot finder across the whole panel's working hours.</li>
-          <li>Added public booking links shown in the candidate's timezone, a live split-flap departures board, scorecards and hiring insights.</li>
-        </ul>
+        <div class="entry">
+          <div class="row"><span class="title">Learnify – E-learning Platform</span><span><a href="https://learnify-frontend-mu.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/Learnify-frontend">Frontend</a> / <a href="https://github.com/rahulprmr18/Lernify-backend">Backend</a></span></div>
+          <div class="row sub"><span>React, TypeScript, TanStack Query, Node.js, Express, MongoDB</span></div>
+          <ul>
+            <li>Built a <b>course catalogue</b> and a <b>video player</b> for uploads and YouTube links with <b>per-lesson progress</b>, plus public <b>certificates</b> with one-click <b>Add to LinkedIn</b>.</li>
+            <li>Added <b>email verification</b> with 6-digit codes and <b>password reset</b>, and an <b>admin studio</b> with KPIs, growth charts and direct <b>browser-to-cloud video uploads</b> (Vercel Blob).</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row"><span class="title">MechCurve – Client Website</span><span><a href="https://mechcurve.com">Live</a> / <a href="https://github.com/rkparmar1810-web/MechCurve">Code</a></span></div>
+          <div class="row sub"><span>React, TypeScript, Vite, SCSS, Framer Motion, Vercel Functions</span></div>
+          <ul>
+            <li>Built a <b>prerendered</b> multi-page site for an engineering company with <b>per-page SEO</b>, a sitemap and generated social images.</li>
+            <li>Routed the <b>contact form</b> through a <b>serverless function</b> into <b>Google Sheets</b> using Google Apps Script.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="row"><span class="title">BookMyMeal – Meal-booking Admin Panel</span><span><a href="https://bookmymeal-frontend.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/BookMyMeal">Code</a></span></div>
+          <div class="row sub"><span>React, Redux Toolkit, Material UI, Node.js, Express, MongoDB</span></div>
+          <ul>
+            <li>Built an <b>admin calendar</b> that groups bookings by type, booking flows for <b>employees and guests</b>, disabled dates, cancellations and automated <b>email notifications</b>.</li>
+          </ul>
+        </div>
       </div>
-      <div class="item">
-        <div class="item-head">
-          <h3>Learnify <span class="org">· E-learning platform</span></h3>
-          <p class="meta"><a href="https://learnify-frontend-mu.vercel.app">learnify-frontend-mu.vercel.app</a> · <a href="https://github.com/rahulprmr18/Learnify-frontend">Frontend</a> · <a href="https://github.com/rahulprmr18/Lernify-backend">Backend</a></p>
-        </div>
-        <p class="tech">React · TypeScript · Tailwind CSS · TanStack Query · Node.js · Express · MongoDB · Vercel Blob · Nodemailer</p>
-        <ul>
-          <li>Built a course catalogue, a video player for uploads and YouTube links with per-lesson progress, and public certificates with one-click Add to LinkedIn.</li>
-          <li>Added email verification with 6-digit codes and password reset, and an admin studio with KPIs, growth charts and direct browser-to-cloud video uploads.</li>
-        </ul>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="entries skills">
+        <p><b>Languages</b>: JavaScript, TypeScript, HTML5, CSS3, SCSS, SQL, Java, Python, C</p>
+        <p><b>Frontend</b>: React.js, Redux Toolkit, TanStack Query, React Router, Tailwind CSS, Material UI, Framer Motion</p>
+        <p><b>Backend</b>: Node.js, Express.js, REST APIs, JWT Authentication, Zod, Mongoose</p>
+        <p><b>Databases</b>: MongoDB, MySQL</p>
+        <p><b>Developer Tools</b>: Git, GitHub, Vite, Vercel, VS Code</p>
       </div>
-      <div class="item">
-        <div class="item-head">
-          <h3>MechCurve <span class="org">· Website for an engineering company (client)</span></h3>
-          <p class="meta"><a href="https://mechcurve.com">mechcurve.com</a> · <a href="https://github.com/rkparmar1810-web/MechCurve">Code</a></p>
-        </div>
-        <p class="tech">React · TypeScript · Vite · SCSS · Framer Motion · Vercel Functions · Google Apps Script</p>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="entries">
         <ul>
-          <li>Built a prerendered multi-page site with per-page SEO, a sitemap and generated social images, and a contact form routed through a serverless function to Google Sheets.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <div class="item-head">
-          <h3>BookMyMeal <span class="org">· Meal-booking admin panel</span></h3>
-          <p class="meta"><a href="https://bookmymeal-frontend.vercel.app">bookmymeal-frontend.vercel.app</a> · <a href="https://github.com/rahulprmr18/BookMyMeal">Code</a></p>
-        </div>
-        <p class="tech">React · Redux Toolkit · Material UI · React Big Calendar · Node.js · Express · MongoDB</p>
-        <ul>
-          <li>Built an admin calendar that groups bookings by type, custom booking flows for employees and guests, disabled dates, cancellations and automated email notifications.</li>
+          <li>
+            Completed online certifications in <a href="https://drive.google.com/file/d/1WJFxttmNWBzizQUCZYPgmPPMGJST5Fgz/view?usp=sharing">ReactJS</a>,
+            <a href="https://drive.google.com/file/d/1RCwFQrMvma5ZycG2h9INKPozauGmSjL-/view?usp=sharing">Java</a> and
+            <a href="https://drive.google.com/file/d/1QG-cTWp2DE5qIQAU3jzq3vgta_A3T3Um/view?usp=sharing">MySQL</a>.
+          </li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>JavaScript, TypeScript, HTML, CSS / SCSS, SQL, Java, Python, C</dd>
-        <dt>Frontend</dt>
-        <dd>React, Redux Toolkit, TanStack Query, React Router, Tailwind CSS, Material UI, Framer Motion</dd>
-        <dt>Backend</dt>
-        <dd>Node.js, Express, REST APIs, JWT authentication, Zod, Mongoose</dd>
-        <dt>Databases</dt>
-        <dd>MongoDB, MySQL</dd>
-        <dt>Tools</dt>
-        <dd>Git, GitHub, Vite, Vercel, VS Code</dd>
-      </dl>
+      <h2>Education</h2>
+      <div class="entries">
+        <div class="row"><span class="title">Dr. Jivraj Mehta Institute of Technology (GTU)</span><span>Anand, Gujarat, India</span></div>
+        <div class="row sub"><span>Bachelor of Engineering in Computer Engineering (CGPA: 8.98)</span><span>2019 – 2023</span></div>
+      </div>
     </section>
-
-    <div class="two-col">
-      <section>
-        <h2>Education</h2>
-        <p class="plain"><strong>B.E. Computer Engineering</strong>, CGPA 8.98 · 2019 – 2023</p>
-        <p class="plain">Dr. Jivraj Mehta Institute of Technology (GTU), Anand</p>
-      </section>
-      <section>
-        <h2>Certifications</h2>
-        <p class="plain">
-          <a class="links" href="https://drive.google.com/file/d/1WJFxttmNWBzizQUCZYPgmPPMGJST5Fgz/view?usp=sharing"><b style="color: var(--accent)">ReactJS</b></a> ·
-          <a class="links" href="https://drive.google.com/file/d/1RCwFQrMvma5ZycG2h9INKPozauGmSjL-/view?usp=sharing"><b style="color: var(--accent)">Java</b></a> ·
-          <a class="links" href="https://drive.google.com/file/d/1QG-cTWp2DE5qIQAU3jzq3vgta_A3T3Um/view?usp=sharing"><b style="color: var(--accent)">MySQL</b></a>
-        </p>
-        <p class="plain">Online courses: React fundamentals, Java programming, relational databases.</p>
-      </section>
-    </div>
   </body>
 </html>
