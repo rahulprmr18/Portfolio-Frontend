@@ -4,6 +4,7 @@ import learnifyImg from '../assets/img/learnify.webp';
 import paneldayImg from '../assets/img/panelday.webp';
 import bookMyMealImg from '../assets/img/bookmymeal.webp';
 import mechCurveImg from '../assets/img/mechcurve.webp';
+import findocImg from '../assets/img/findoc.webp';
 
 const VAARSO_NOTE = 'Code is private: this is my employer’s product.';
 
@@ -61,6 +62,31 @@ export const projects = [
       liveLabel: 'Open web app',
       repos: [],
       note: `${VAARSO_NOTE} The app is behind a sign-in, so the picture shows its sign-in page.`,
+    },
+  },
+  {
+    id: 'findoc-copilot',
+    title: 'FinDoc Copilot',
+    subtitle: 'AI Assistant for Financial PDFs',
+    kind: 'AI web app',
+    tint: 'var(--sticker-mint)',
+    summary:
+      'Upload payslips, loan letters, bank statements and insurance policies, then ask questions in plain English. Every answer cites the page it came from, the maths runs in code rather than in the model, and a dashboard sums up the money across all your documents.',
+    contributions: [
+      'Retrieval-augmented answers with page citations: hybrid search (pgvector similarity plus Postgres full-text, merged by reciprocal rank fusion), streamed to the browser over Server-Sent Events.',
+      'The model calls deterministic Python tools for EMIs, maturity dates and totals instead of doing the maths itself, and extracts schema-validated JSON for each document type, retrying when validation fails.',
+      'A provider router (Gemini, Groq, local Ollama) with automatic fallback and complexity-based routing, logging tokens, latency and model for every call, plus a 30-question eval suite that compares two models.',
+      'Prompt-injection guards for text inside uploaded PDFs, personal data masked before storage, email-verified accounts and rate limits; 178 automated tests, running at ₹0 on Render, Supabase and Cloudflare Workers AI.',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Gemini', 'Groq', 'Docker'],
+    image: findocImg,
+    imageSize: { width: 1172, height: 879 },
+    imageAlt:
+      'FinDoc Copilot chat: an EMI answer with a page citation and the calculate_emi tool receipt, beside an Inspector panel tracing guardrails, routing, retrieval, generation and verification.',
+    links: {
+      live: 'https://findoc-copilot-e18u.onrender.com',
+      repos: [{ label: 'Code on GitHub', url: 'https://github.com/rahulprmr18/findoc-copilot' }],
+      note: 'Runs on free hosting: the first visit after 15 idle minutes takes about a minute to wake up.',
     },
   },
   {

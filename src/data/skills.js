@@ -8,9 +8,11 @@ export const skillCategories = [
 
 const ALL_PROJECTS = ['mechcurve', 'lernify', 'bookmymeal', 'interview-scheduler'];
 const FULL_STACK = ['lernify', 'bookmymeal', 'interview-scheduler'];
-const WITH_WORK = ['vaarso', 'vaarso-app', ...ALL_PROJECTS];
-// Typed front ends: the Vaarso web app, MechCurve, Learnify and Panelday.
-const TYPESCRIPT = ['vaarso-app', 'mechcurve', 'lernify', 'interview-scheduler'];
+const WITH_WORK = ['vaarso', 'vaarso-app', 'findoc-copilot', ...ALL_PROJECTS];
+// FinDoc Copilot has a React front end but a Python back end, so it joins the front-end lists only.
+const FRONT_ENDS = ['findoc-copilot', ...ALL_PROJECTS];
+// Typed front ends: the Vaarso web app, FinDoc Copilot, MechCurve, Learnify and Panelday.
+const TYPESCRIPT = ['vaarso-app', 'findoc-copilot', 'mechcurve', 'lernify', 'interview-scheduler'];
 
 // `size` controls sticker scale on the board; the main stack gets the big ones.
 export const skills = [
@@ -59,6 +61,42 @@ export const skills = [
     size: 'l',
     note: 'EC2, S3, CloudFront, KMS and SES for Vaarso: encryption keys, transactional email, and the deployment workflows and scripts.',
     usedIn: ['vaarso-app'],
+  },
+  {
+    id: 'llm',
+    name: 'LLMs & RAG',
+    glyph: '✦',
+    category: 'backend',
+    size: 'l',
+    note: 'Retrieval with page citations, tool calling so the maths runs in code, schema-validated JSON extraction, fallback across Gemini and Groq, prompt-injection guards and an eval suite that compares models.',
+    usedIn: ['findoc-copilot'],
+  },
+  {
+    id: 'python',
+    name: 'Python',
+    glyph: 'Py',
+    category: 'languages',
+    size: 'm',
+    note: 'The FinDoc Copilot back end: async code with type hints everywhere, Pydantic v2 models and pytest.',
+    usedIn: ['findoc-copilot'],
+  },
+  {
+    id: 'fastapi',
+    name: 'FastAPI',
+    glyph: 'ƒ',
+    category: 'backend',
+    size: 'm',
+    note: 'The FinDoc Copilot API: a typed model for every request and response, and answers streamed over Server-Sent Events.',
+    usedIn: ['findoc-copilot'],
+  },
+  {
+    id: 'postgres',
+    name: 'PostgreSQL + pgvector',
+    glyph: 'Pg',
+    category: 'data',
+    size: 'm',
+    note: 'Supabase Postgres for FinDoc Copilot: vector and full-text search fused in a single SQL query, with row-level security turned on.',
+    usedIn: ['findoc-copilot'],
   },
   {
     id: 'csharp',
@@ -114,7 +152,7 @@ export const skills = [
     category: 'backend',
     size: 'm',
     note: 'Designing endpoints, validation and error handling between the front end and the back end.',
-    usedIn: ['vaarso-app', ...FULL_STACK],
+    usedIn: ['vaarso-app', 'findoc-copilot', ...FULL_STACK],
   },
   {
     id: 'mongodb',
@@ -131,8 +169,8 @@ export const skills = [
     glyph: '✓',
     category: 'tools',
     size: 'm',
-    note: '3,300+ automated tests for Vaarso: xUnit for the API, Vitest and React Testing Library for the web app.',
-    usedIn: ['vaarso-app'],
+    note: '3,300+ automated tests for Vaarso (xUnit, Vitest, React Testing Library), and 178 pytest tests plus a model eval suite for FinDoc Copilot.',
+    usedIn: ['vaarso-app', 'findoc-copilot'],
   },
   {
     id: 'actions',
@@ -141,7 +179,7 @@ export const skills = [
     category: 'tools',
     size: 'm',
     note: 'CI pipelines that run tests, dependency audits and secret scans on every push, plus the AWS deployment workflows.',
-    usedIn: ['vaarso-app'],
+    usedIn: ['vaarso-app', 'findoc-copilot'],
   },
   {
     id: 'tanstack',
@@ -149,8 +187,8 @@ export const skills = [
     glyph: '⟳',
     category: 'frontend',
     size: 's',
-    note: 'Server state and caching for the Vaarso web app and Learnify.',
-    usedIn: ['vaarso-app', 'lernify'],
+    note: 'Server state and caching for the Vaarso web app, FinDoc Copilot and Learnify.',
+    usedIn: ['vaarso-app', 'findoc-copilot', 'lernify'],
   },
   {
     id: 'css',
@@ -159,7 +197,7 @@ export const skills = [
     category: 'frontend',
     size: 's',
     note: 'Grid, flexbox, custom properties and responsive layouts. Every style on this site is hand-written.',
-    usedIn: ALL_PROJECTS,
+    usedIn: FRONT_ENDS,
     extras: ['This portfolio'],
   },
   {
@@ -169,7 +207,7 @@ export const skills = [
     category: 'frontend',
     size: 's',
     note: 'Semantic, accessible markup: landmarks, a sensible heading order and properly labelled controls.',
-    usedIn: ALL_PROJECTS,
+    usedIn: FRONT_ENDS,
   },
   {
     id: 'git',
@@ -178,7 +216,7 @@ export const skills = [
     category: 'tools',
     size: 's',
     note: 'Version control and CI for my work and my projects.',
-    usedIn: ['vaarso-app', ...ALL_PROJECTS],
+    usedIn: ['vaarso-app', ...FRONT_ENDS],
   },
   {
     id: 'vite',
@@ -187,7 +225,7 @@ export const skills = [
     category: 'tools',
     size: 's',
     note: 'The build tool behind the Vaarso web app, this portfolio and my recent projects.',
-    usedIn: ['vaarso', 'vaarso-app', 'mechcurve', 'lernify', 'interview-scheduler'],
+    usedIn: ['vaarso', 'vaarso-app', 'findoc-copilot', 'mechcurve', 'lernify', 'interview-scheduler'],
     extras: ['This portfolio'],
   },
 ];

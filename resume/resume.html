@@ -49,7 +49,7 @@
       body {
         width: 210mm;
         min-height: 297mm;
-        padding: 9mm 13mm 7mm;
+        padding: 8mm 13mm 5mm;
         font-family: 'CMU Serif', 'Latin Modern Roman', 'Times New Roman', serif;
         font-size: 10pt;
         line-height: 1.18;
@@ -88,7 +88,7 @@
 
       /* Sections */
       section {
-        margin-top: 3.4mm;
+        margin-top: 3mm;
       }
       h2 {
         margin-bottom: 1.1mm;
@@ -103,7 +103,7 @@
         padding-left: 2.8mm;
       }
       .entry + .entry {
-        margin-top: 1.4mm;
+        margin-top: 1.2mm;
       }
       .row {
         display: flex;
@@ -132,7 +132,7 @@
         padding-left: 0.4mm;
       }
       li + li {
-        margin-top: 0.4mm;
+        margin-top: 0.3mm;
       }
       li::marker {
         font-size: 0.8em;
@@ -159,7 +159,7 @@
     <section>
       <h2>Summary</h2>
       <p class="entries">
-        Full Stack Developer with 1.5+ years building a secure fintech product in <b>React</b>, <b>TypeScript</b>, <b>C# (.NET 8)</b> and <b>SQL Server</b> on <b>AWS</b>: <b>120+ REST endpoints</b>, CQRS and <b>3,300+ automated tests</b>, plus MERN projects.
+        Full Stack Developer with 1.5+ years building a secure fintech product in <b>React</b>, <b>TypeScript</b>, <b>C# (.NET 8)</b> and <b>SQL Server</b> on <b>AWS</b>: <b>120+ REST endpoints</b>, CQRS, <b>3,300+ automated tests</b>, plus MERN and AI apps.
       </p>
     </section>
 
@@ -193,6 +193,15 @@
       <h2>Projects</h2>
       <div class="entries">
         <div class="entry">
+          <div class="row"><span class="title">FinDoc Copilot – AI Assistant for Financial PDFs</span><span><a href="https://findoc-copilot-e18u.onrender.com">Live</a> / <a href="https://github.com/rahulprmr18/findoc-copilot">Code</a></span></div>
+          <div class="row sub"><span>Python, FastAPI, PostgreSQL + pgvector, React, TypeScript, Gemini, Groq, Docker</span></div>
+          <ul>
+            <li>Built <b>RAG</b> with <b>page-level citations</b>: <b>hybrid search</b> (pgvector + full-text, fused by RRF), streamed over SSE.</li>
+            <li>LLM <b>calls tools</b> for EMI and date maths; <b>validated JSON output</b> with retry; <b>prompt-injection</b> guards.</li>
+            <li><b>Multi-provider LLM router</b> with fallback, token and latency logs, a <b>30-question eval suite</b> and <b>178 tests</b>.</li>
+          </ul>
+        </div>
+        <div class="entry">
           <div class="row"><span class="title">Learnify – E-learning Platform</span><span><a href="https://learnify-frontend-mu.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/Learnify-frontend">Frontend</a> / <a href="https://github.com/rahulprmr18/Lernify-backend">Backend</a></span></div>
           <div class="row sub"><span>React, TypeScript, TanStack Query, Node.js, Express, MongoDB, Mongoose, Vercel Blob</span></div>
           <ul>
@@ -216,25 +225,18 @@
             <li>Routed the contact form through a <b>serverless function</b> into <b>Google Sheets</b> via Google Apps Script.</li>
           </ul>
         </div>
-        <div class="entry">
-          <div class="row"><span class="title">BookMyMeal – Meal-booking Admin Panel</span><span><a href="https://bookmymeal-frontend.vercel.app">Live</a> / <a href="https://github.com/rahulprmr18/BookMyMeal">Code</a></span></div>
-          <div class="row sub"><span>React, Redux Toolkit, Material UI, Node.js, Express, MongoDB</span></div>
-          <ul>
-            <li>Built an <b>admin calendar</b> that groups bookings by type, with booking flows for employees and guests.</li>
-            <li>Added disabled dates, cancellations and automated <b>email notifications</b>.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
     <section>
       <h2>Technical Skills</h2>
       <div class="entries skills">
-        <p><b>Languages</b>: TypeScript, C#, JavaScript, SQL, HTML, CSS/SCSS</p>
+        <p><b>Languages</b>: TypeScript, C#, Python, JavaScript, SQL, HTML, CSS/SCSS</p>
         <p><b>Frontend</b>: React, TanStack Query, React Hook Form, Redux Toolkit, Tailwind CSS, Material UI, Framer Motion</p>
-        <p><b>Backend</b>: ASP.NET Core (.NET 8), Entity Framework Core, REST APIs, MediatR (CQRS), Node.js, Express.js, Quartz.NET, Server-Sent Events, JWT, OAuth 2.0, Razorpay</p>
-        <p><b>Databases</b>: SQL Server, MongoDB (Mongoose)</p>
-        <p><b>Cloud &amp; DevOps</b>: AWS (EC2, S3, CloudFront, KMS, SES), GitHub Actions (CI/CD), Vercel</p>
+        <p><b>Backend</b>: ASP.NET Core (.NET 8), Entity Framework Core, REST APIs, MediatR (CQRS), FastAPI, Node.js, Express.js, Quartz.NET, Server-Sent Events, JWT, OAuth 2.0</p>
+        <p><b>Databases</b>: SQL Server, PostgreSQL (pgvector), MongoDB (Mongoose)</p>
+        <p><b>AI &amp; LLMs</b>: RAG, hybrid search, tool calling, structured output, LLM evals, Gemini, Groq</p>
+        <p><b>Cloud &amp; DevOps</b>: AWS (EC2, S3, CloudFront, KMS, SES), GitHub Actions (CI/CD), Docker, Vercel, Render</p>
         <p><b>Testing &amp; Tools</b>: xUnit, Vitest, React Testing Library, Vite, Git, GitHub, Figma</p>
       </div>
     </section>
