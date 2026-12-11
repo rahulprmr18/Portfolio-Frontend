@@ -85,8 +85,8 @@ export const projects = [
       'FinDoc Copilot chat: an EMI answer with a page citation and the calculate_emi tool receipt, beside an Inspector panel tracing guardrails, routing, retrieval, generation and verification.',
     links: {
       live: 'https://findoc-copilot-e18u.onrender.com',
-      repos: [{ label: 'Code on GitHub', url: 'https://github.com/rahulprmr18/findoc-copilot' }],
-      note: 'Runs on free hosting: the first visit after 15 idle minutes takes about a minute to wake up.',
+      repos: [],
+      note: 'Code is private; I’m happy to walk through it in an interview. Runs on free hosting: the first visit after 15 idle minutes takes about a minute to wake up.',
     },
   },
   {
